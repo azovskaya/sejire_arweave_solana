@@ -1,0 +1,98 @@
+{
+  "schema": "sejire/evidence-file-digests/v1",
+  "generatedAt": "2026-11-29T12:59:26.070766Z",
+  "note": "Hashes of persisted evidence and reports; archive SHA-256 values refer to original downloaded ZIP bytes. JSON trailing line endings may be normalized without changing parsed content.",
+  "normalizedTrailingLineEndings": [
+    "docs/verification/2026-11-29-arweave-only-resume/refresh-jobs.json",
+    "docs/verification/2026-11-29-arweave-only-resume/refresh-artifacts.json",
+    "docs/verification/2026-11-29-arweave-only-resume/refresh-run.json",
+    "docs/verification/2026-11-29-arweave-only-resume/refresh-status.json"
+  ],
+  "files": [
+    {
+      "path": "docs/CONTINUE_ON_ANOTHER_MAC.md",
+      "bytes": 168220,
+      "sha256": "77b3dfad83c8ae720adb610275483788f7d63d688dd1e8172835c9b254bcdbb1"
+    },
+    {
+      "path": "docs/verification/2026-11-29-arweave-only-resume/github-snapshot.json",
+      "bytes": 3532,
+      "sha256": "bd3de1edbfc0a59816bd2e57fac499269e7b97b5dff5efa19b0617e44c1e1a99"
+    },
+    {
+      "path": "docs/verification/2026-11-29-arweave-only-resume/local-integrity.json",
+      "bytes": 20017,
+      "sha256": "ed6ff83959572a90f0391378a5ade1cae9cc3f9469cae4ac45d4969eaa378981"
+    },
+    {
+      "path": "docs/verification/2026-11-29-arweave-only-resume/readonly-review/accepted-evidence.json",
+      "bytes": 2102,
+      "sha256": "57a8adc37ca61f0b6c31501e49056b72718442f00e49775f2a865205e7cf1781"
+    },
+    {
+      "path": "docs/verification/2026-11-29-arweave-only-resume/readonly-review/native-api-readiness.json",
+      "bytes": 3878,
+      "sha256": "15182471b7de7ee03118ca4fb94e024300e798be7989fae8408a2eb2bdac6614"
+    },
+    {
+      "path": "docs/verification/2026-11-29-arweave-only-resume/readonly-review/native-recovery-readiness.json",
+      "bytes": 1298,
+      "sha256": "3ef9a26082d5146e031e615628dcb3dd0bebc4896b96830d7bcdf4d531b7d4fd"
+    },
+    {
+      "path": "docs/verification/2026-11-29-arweave-only-resume/readonly-review/plan.json",
+      "bytes": 9202,
+      "sha256": "f73cd13fedf2e13338b67b88e4216948c95c2adf9c4b900212016e0eff474b9b"
+    },
+    {
+      "path": "docs/verification/2026-11-29-arweave-only-resume/readonly-review/production-audit.json",
+      "bytes": 16473,
+      "sha256": "83635e1795167afa8ec9c910a23d0b96918eed9e6c3baf0d69ffaf892d4b33d7"
+    },
+    {
+      "path": "docs/verification/2026-11-29-arweave-only-resume/readonly-review/quote.json",
+      "bytes": 5502,
+      "sha256": "75c4fd718a1ff585317cb1465789802468c3e009871b0e4ff8ade8052e2ee81f"
+    },
+    {
+      "path": "docs/verification/2026-11-29-arweave-only-resume/readonly-review/requested-review.json",
+      "bytes": 323,
+      "sha256": "e265e7fc4d5aa1f1815f4697c16f251a48ce5ee7b9dd7f30e5a86ad9863cbb39"
+    },
+    {
+      "path": "docs/verification/2026-11-29-arweave-only-resume/readonly-review/review-summary.json",
+      "bytes": 1249,
+      "sha256": "f18d13226443fa7f636fea520780650068acc4bbb49626f05a943c493a1f3186"
+    },
+    {
+      "path": "docs/verification/2026-11-29-arweave-only-resume/refresh-artifacts.json",
+      "bytes": 1912,
+      "sha256": "09ce98be3ef6daba906058ed2855ea720bb53d2e69fef0cde86f3b6750e94e1f"
+    },
+    {
+      "path": "docs/verification/2026-11-29-arweave-only-resume/refresh-jobs.json",
+      "bytes": 5724,
+      "sha256": "79d9563cababf94516214a59ed4f76cf827dc10e27b1014114c5269edd756d2a"
+    },
+    {
+      "path": "docs/verification/2026-11-29-arweave-only-resume/refresh-run.json",
+      "bytes": 14565,
+      "sha256": "7f0eaa534463ba7edd21139859d2757cf2e937b5ec3da2caf7278592745736be"
+    },
+    {
+      "path": "docs/verification/2026-11-29-arweave-only-resume/refresh-status.json",
+      "bytes": 4506,
+      "sha256": "1767db36a9b357e04d3877a5afa670ea2234a0efae9e395eac8064efd811bd10"
+    },
+    {
+      "path": "docs/verification/2026-11-29-arweave-only-resume/refreshed-pack-equality.json",
+      "bytes": 8633,
+      "sha256": "6cebb9f4e73e5dd8791df9cc637f79377ed347d6e4b2906b89db889d9f69d183"
+    },
+    {
+      "path": "docs/verification/2026-11-29-arweave-only-resume.md",
+      "bytes": 14130,
+      "sha256": "4c2f78a2b338c694dcafb97e53733476e668d00e50ee843933de79a9b4b41085"
+    }
+  ]
+}

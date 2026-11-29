@@ -1,0 +1,121 @@
+{
+  "schema": "sejire/read-only-refresh-status/v1",
+  "checkedAt": "2026-11-29T12:55:55.764Z",
+  "status": "PASS",
+  "summary": "Свежая read-only проверка завершена успешно; все 16 шагов выполнены. Это не новая публикация или полный E2E/CI прогон.",
+  "repository": "azovskaya/sejire_arweave_solana",
+  "run": {
+    "id": 46264573234,
+    "attempt": 1,
+    "url": "https://github.com/azovskaya/sejire_arweave_solana/actions/runs/46264573234",
+    "event": "push",
+    "workflowCommit": "59c971b232bd824880d3261e377eb982dbb657ac",
+    "workflowBranch": "audit/native-publication-review-20261127",
+    "conclusion": "success"
+  },
+  "applicationSource": {
+    "commit": "ab06f2d1d78451533abfa48cfa18dc489df709d4",
+    "tree": "2f8bcbc117143ead876030cd75c5dff6ed40264d",
+    "verification": "Точный checkout и tree проверены assertions read-only workflow, завершившегося успешно; workflow commit отличается от application source commit."
+  },
+  "job": {
+    "id": 141351551508,
+    "startedAt": "2026-11-29T12:53:12Z",
+    "completedAt": "2026-11-29T12:54:03Z",
+    "successfulSteps": 16,
+    "failedSteps": [],
+    "skippedSteps": []
+  },
+  "artifacts": [
+    {
+      "id": 15311860683,
+      "name": "arweave-only-accepted-pack-ab06f2d-20261129",
+      "bytes": 1271783,
+      "digest": "sha256:7e965468910c7d9c7eec3b268fb67c0fbfab5df4ca6b298e764b0025e7e41d47",
+      "createdAt": "2026-11-29T12:54:00Z",
+      "expiresAt": "2026-12-29T12:54:00Z",
+      "expired": false,
+      "downloadedByThisMonitor": false,
+      "digestVerifiedAgainstDownloadedBytesByThisMonitor": false
+    },
+    {
+      "id": 15311039842,
+      "name": "arweave-only-readonly-review-ab06f2d-20261129",
+      "bytes": 10127,
+      "digest": "sha256:98dd2aa568b3a91c9c59761e30bd49d9a6829e6904fb05d045ed0fb4ace86b78",
+      "createdAt": "2026-11-29T12:54:01Z",
+      "expiresAt": "2026-12-29T12:54:01Z",
+      "expired": false,
+      "downloadedByThisMonitor": false,
+      "digestVerifiedAgainstDownloadedBytesByThisMonitor": false
+    }
+  ],
+  "freshChecks": [
+    {
+      "name": "Verify actual exact-source CI and recover its digest-bound package",
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-11-29T12:53:21Z"
+    },
+    {
+      "name": "Blocking production dependency audit for the exact source",
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-11-29T12:53:30Z"
+    },
+    {
+      "name": "Refresh native API and browser CORS readiness without uploading",
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-11-29T12:53:32Z"
+    },
+    {
+      "name": "Refresh readback of the pinned historical encrypted archive",
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-11-29T12:53:33Z"
+    },
+    {
+      "name": "Build the native publication plan without a key",
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-11-29T12:53:35Z"
+    },
+    {
+      "name": "Read current native AR prices with a zero review cap",
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-11-29T12:53:57Z"
+    },
+    {
+      "name": "Recheck CI freshness and bind the final review to the accepted bytes",
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-11-29T12:54:00Z"
+    },
+    {
+      "name": "Preserve public plan, quote, audit and exact-source evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-11-29T12:54:01Z"
+    }
+  ],
+  "scope": {
+    "metadataFetchedThroughGitHubConnector": true,
+    "fullCiStarted": false,
+    "workflowRerun": false,
+    "artifactsDownloaded": false,
+    "artifactContentsRead": false,
+    "quoteAmountAsserted": false,
+    "newEndToEndRun": false,
+    "sourceChanged": false,
+    "workflowChanged": false,
+    "privateKeysRead": false,
+    "walletAccessed": false,
+    "signingPerformed": false,
+    "chainWritesPerformed": false,
+    "arnsChanged": false,
+    "gitCommitPerformed": false
+  },
+  "note": "Root отдельно скачивает и проверяет artifacts, включая числовую quote, audit и native probe results. Указанные digest взяты из GitHub metadata; этот monitor не проверял скачанные ZIP bytes."
+}

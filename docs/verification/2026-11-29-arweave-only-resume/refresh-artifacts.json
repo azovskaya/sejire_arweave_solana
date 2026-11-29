@@ -1,0 +1,45 @@
+{
+  "total_count": 2,
+  "artifacts": [
+    {
+      "id": 15311860683,
+      "node_id": "MDg6QXJ0aWZhY3QxNTMxMTg2MDY4Mw==",
+      "name": "arweave-only-accepted-pack-ab06f2d-20261129",
+      "size_in_bytes": 1271783,
+      "url": "https://api.github.com/repos/azovskaya/sejire_arweave_solana/actions/artifacts/15311860683",
+      "archive_download_url": "https://api.github.com/repos/azovskaya/sejire_arweave_solana/actions/artifacts/15311860683/zip",
+      "expired": false,
+      "digest": "sha256:7e965468910c7d9c7eec3b268fb67c0fbfab5df4ca6b298e764b0025e7e41d47",
+      "created_at": "2026-11-29T12:54:00Z",
+      "updated_at": "2026-11-29T12:54:00Z",
+      "expires_at": "2026-12-29T12:54:00Z",
+      "workflow_run": {
+        "id": 46264573234,
+        "repository_id": 1393130716,
+        "head_repository_id": 1393130716,
+        "head_branch": "audit/native-publication-review-20261127",
+        "head_sha": "59c971b232bd824880d3261e377eb982dbb657ac"
+      }
+    },
+    {
+      "id": 15311039842,
+      "node_id": "MDg6QXJ0aWZhY3QxNTMxMTAzOTg0Mg==",
+      "name": "arweave-only-readonly-review-ab06f2d-20261129",
+      "size_in_bytes": 10127,
+      "url": "https://api.github.com/repos/azovskaya/sejire_arweave_solana/actions/artifacts/15311039842",
+      "archive_download_url": "https://api.github.com/repos/azovskaya/sejire_arweave_solana/actions/artifacts/15311039842/zip",
+      "expired": false,
+      "digest": "sha256:98dd2aa568b3a91c9c59761e30bd49d9a6829e6904fb05d045ed0fb4ace86b78",
+      "created_at": "2026-11-29T12:54:01Z",
+      "updated_at": "2026-11-29T12:54:01Z",
+      "expires_at": "2026-12-29T12:54:01Z",
+      "workflow_run": {
+        "id": 46264573234,
+        "repository_id": 1393130716,
+        "head_repository_id": 1393130716,
+        "head_branch": "audit/native-publication-review-20261127",
+        "head_sha": "59c971b232bd824880d3261e377eb982dbb657ac"
+      }
+    }
+  ]
+}
