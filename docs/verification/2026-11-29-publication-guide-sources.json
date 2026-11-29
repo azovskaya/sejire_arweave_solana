@@ -1,0 +1,68 @@
+{
+  "schema": "sejire/publication-guide-source-review/v1",
+  "checkedAt": "2026-11-29T14:11:36.922Z",
+  "clientTimezone": "Asia/Almaty",
+  "planningDates": [
+    "2026-11-29",
+    "2026-11-30"
+  ],
+  "applicationSource": "ab06f2d1d78451533abfa48cfa18dc489df709d4",
+  "priorReadinessReportCommit": "b578beb60c7b6c04541e15e6b2a9ea05812f0795",
+  "console": {
+    "documentedVersion": "4.11.0",
+    "source": "https://docs.ar.io/build/guides/working-with-arns/buy-manage-arns-console/",
+    "authenticatedOwnerScreenObserved": false
+  },
+  "wander": {
+    "productionCommit": "4828cf173ef4b183a442b738ad349148c9edf60f",
+    "sourceVersion": "1.41.3",
+    "installedOwnerVersionObserved": false,
+    "labelsCheckedInOfficialSource": true,
+    "exportIsFullLocalJwk": true,
+    "connectRecoveryShareIsNotJwk": true
+  },
+  "node": {
+    "version": "24.22.3",
+    "minimumMacOS": "13.5",
+    "source": "https://github.com/nodejs/node/blob/v24.22.3/BUILDING.md",
+    "ownerMachineChecked": false
+  },
+  "githubCli": {
+    "release": "v2.106.0",
+    "publishedAt": "2026-11-25T22:48:46Z",
+    "source": "https://api.github.com/repos/cli/cli/releases/tags/v2.106.0",
+    "macInstaller": [
+      {
+        "name": "gh_2.106.0_macOS_universal.pkg",
+        "url": "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_macOS_universal.pkg",
+        "bytes": 29024089,
+        "digest": "sha256:dcb308f2d8030ca287e3370b1cd382d1ef1ac09a58f25d6db93c3fe0a6182fee"
+      }
+    ],
+    "authBrowserFlowDocumented": true
+  },
+  "publisher": {
+    "source": "https://github.com/azovskaya/sejire_arweave_solana/blob/ab06f2d1d78451533abfa48cfa18dc489df709d4/scripts/native-permaweb.mjs",
+    "localGitDirectoryRequired": false,
+    "sourceZipSupported": true,
+    "ownerLocalJwkSigning": true,
+    "wanderPromptPerSiteFile": false,
+    "newUploadCreatesJournalDirectory": true,
+    "sameCapAndJournalRequiredOnResume": true,
+    "checkDoesNotCreateManifest": true,
+    "githubArtifactAuthRequiredBeforeNewSignatures": true
+  },
+  "documentationValidation": {
+    "shellBlocksSyntaxChecked": 21,
+    "relativeLinksChecked": 3,
+    "shellCommandsExecuted": false
+  },
+  "scope": {
+    "newBuild": false,
+    "fullCiRerun": false,
+    "ownerWalletOpened": false,
+    "ownerKeysRead": false,
+    "chainWrites": false,
+    "arnsChanged": false
+  }
+}
