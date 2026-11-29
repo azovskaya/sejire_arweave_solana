@@ -3,6 +3,7 @@ name: Review exact Arweave-only publication package (read-only)
 # Separate diagnostic branch only. This workflow checks out the frozen source,
 # applies its real CI/artifact gates, and reads native AR prices. It never signs,
 # broadcasts a transaction, runs a publisher upload, or changes an ArNS record.
+# Resume review on 2026-11-29: refresh only mutable network, fee and audit evidence.
 on:
   push:
     branches: [audit/native-publication-review-20261127]
@@ -92,6 +93,18 @@ jobs:
           set -o pipefail
           npm audit --prefix apps/web --omit=dev --audit-level=high --json | tee .cache/native-publication-review/production-audit.json
           git diff --exit-code
+      - name: Refresh native API and browser CORS readiness without uploading
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          set -o pipefail
+          node --import ./apps/web/node_modules/tsx/dist/loader.mjs scripts/verify-direct-network.mts | tee .cache/native-publication-review/native-api-readiness.json
+      - name: Refresh readback of the pinned historical encrypted archive
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          set -o pipefail
+          node --import ./apps/web/node_modules/tsx/dist/loader.mjs scripts/verify-native-recovery-network.mts | tee .cache/native-publication-review/native-recovery-readiness.json
       - name: Build the native publication plan without a key
         shell: bash
         run: |
@@ -125,6 +138,11 @@ jobs:
           const release = await verifyAcceptedRelease(evidence, ACCEPTED_DIR);
           assert.equal(release.manifestSha256, initial.provenance.releaseManifestSha256);
           const plan = await read('plan.json'), quote = await read('quote.json'), audit = await read('production-audit.json');
+          const api = await read('native-api-readiness.json'), recovery = await read('native-recovery-readiness.json');
+          for (const probe of [api, recovery]) {
+            assert.equal(probe.status, 'PASS'); assert.equal(probe.readOnly, true);
+            assert.equal(probe.uploadAttempted, false); assert(probe.readyNodes >= 2);
+          }
           for (const item of [plan, quote]) {
             assert.equal(item.sourceCommit, request.sha);
             assert.equal(item.releaseManifestSha256, release.manifestSha256);
@@ -139,6 +157,8 @@ jobs:
             artifactId: evidence.artifact.id, zipSha256: initial.downloadedZipSha256,
             zipBytes: initial.downloadedZipBytes, releaseManifestSha256: release.manifestSha256,
             productionAudit: { high: 0, critical: 0 }, node: quote.node, quotedAt: quote.quotedAt,
+            nativeApi: { checkedAt: api.checkedAt, readyNodes: api.readyNodes, configuredNodes: api.configuredNodes },
+            historicalReadback: { checkedAt: recovery.checkedAt, readyNodes: recovery.readyNodes, configuredNodes: recovery.configuredNodes },
             totalRewardWinston: quote.totalRewardWinston, maximumRewardWinston: quote.maximumRewardWinston,
             withinBudget: quote.withinBudget, signingPerformed: false, chainWritesPerformed: false, arnsChanged: false,
             note: 'Preparation and public fee review only. A zero-cap quote authorizes no payment. Real wallet acceptance, upload, public bytes/MIME and ArNS remain separate.' };
@@ -148,7 +168,7 @@ jobs:
       - name: Preserve the accepted package after all review gates pass
         uses: actions/upload-artifact@v4
         with:
-          name: arweave-only-accepted-pack-ab06f2d
+          name: arweave-only-accepted-pack-ab06f2d-20261129
           path: .cache/permaweb-accepted/
           include-hidden-files: true
           if-no-files-found: error
@@ -157,7 +177,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: arweave-only-readonly-review-ab06f2d
+          name: arweave-only-readonly-review-ab06f2d-20261129
           path: .cache/native-publication-review/
           if-no-files-found: ignore
           retention-days: 30
