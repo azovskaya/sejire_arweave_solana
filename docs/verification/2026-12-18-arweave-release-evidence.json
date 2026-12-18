@@ -1,0 +1,3136 @@
+{
+  "schema": "sejire/release-completion-evidence/v1",
+  "date": "2026-12-18",
+  "timezone": "Asia/Almaty",
+  "repository": "azovskaya/sejire_arweave_solana",
+  "branch": "feat/arweave-only-protocol-20261127",
+  "sourceCommit": "040fb8b9b0151fc684482f61163d46e092399395",
+  "sourceTree": "55a2147b5919e5856201988df3db320e092cb77f",
+  "localTreeMatchesSource": true,
+  "status": "READY_FOR_OWNER_PUBLICATION",
+  "ci": {
+    "schema": "sejire/ci-test-log-summary/v1",
+    "repository": "azovskaya/sejire_arweave_solana",
+    "runId": 50313894181,
+    "jobId": 155198875888,
+    "sourceCommit": "040fb8b9b0151fc684482f61163d46e092399395",
+    "runAttempt": 1,
+    "verifySteps": {
+      "total": 86,
+      "success": 83,
+      "allowedSkipped": [
+        "Read-only live Solana requests from public Pages browser",
+        "Preserve legacy public Solana read diagnostics",
+        "Preserve checkout failure diagnostics"
+      ]
+    },
+    "pdf": {
+      "files": 89,
+      "pages": 779,
+      "passing": 89,
+      "findings": {},
+      "logLine": 1230
+    },
+    "isolatedRecovery": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ]
+    },
+    "playwrightTestExecutions": 394,
+    "browsers": [
+      {
+        "command": "Run npm run test:independent-browser",
+        "passed": 99,
+        "elapsed": "2.2m",
+        "logLine": 4434
+      },
+      {
+        "command": "Run npm run test:portable-browser",
+        "passed": 33,
+        "elapsed": "28.0s",
+        "logLine": 4630
+      },
+      {
+        "command": "Run npx --no-install playwright test --config playwright.editor.config.ts",
+        "passed": 24,
+        "elapsed": "46.4s",
+        "logLine": 4692
+      },
+      {
+        "command": "Run npm run test:checkout-browser",
+        "passed": 5,
+        "elapsed": "19.6s",
+        "logLine": 4723
+      },
+      {
+        "command": "Run npm run test:protocol-browser",
+        "passed": 5,
+        "elapsed": "20.1s",
+        "logLine": 4758
+      },
+      {
+        "command": "Run npm run arns:verify:funded && npm run test:arns-browser",
+        "passed": 9,
+        "elapsed": "15.2s",
+        "logLine": 4877
+      },
+      {
+        "command": "Run npm run test:native-browser --prefix apps/web -- --grep 'public balances never wait for history'",
+        "passed": 1,
+        "elapsed": "14.9s",
+        "logLine": 5115
+      },
+      {
+        "command": "Run npm run test:native-browser",
+        "passed": 21,
+        "elapsed": "1.2m",
+        "logLine": 5153
+      },
+      {
+        "command": "Run npm run test:native-pilot-browser --prefix apps/web",
+        "passed": 3,
+        "elapsed": "5.1s",
+        "logLine": 5169
+      },
+      {
+        "command": "Run npm run test:v2-browser --prefix apps/web",
+        "passed": 15,
+        "elapsed": "22.7s",
+        "logLine": 5197
+      },
+      {
+        "command": "Run npm run test:admin-browser --prefix apps/web",
+        "passed": 21,
+        "elapsed": "23.3s",
+        "logLine": 5231
+      },
+      {
+        "command": "Run npm run test:v2-recovery-browser --prefix apps/web",
+        "passed": 35,
+        "elapsed": "55.4s",
+        "logLine": 5279
+      },
+      {
+        "command": "Run npm run test:fund-browser --prefix apps/web",
+        "passed": 27,
+        "elapsed": "58.5s",
+        "logLine": 5319
+      },
+      {
+        "command": "Run npm run test:paid-browser",
+        "passed": 48,
+        "elapsed": "2.6m",
+        "logLine": 5384
+      },
+      {
+        "command": "Run npm run test:native-journey --prefix apps/web",
+        "passed": 48,
+        "elapsed": "1.6m",
+        "logLine": 5525
+      }
+    ],
+    "audits": [
+      {
+        "scope": "web-production",
+        "command": "npm audit --prefix apps/web --omit=dev --audit-level=high --json | tee .cache/dependency-audit/web-production.json",
+        "rawFile": "ci-50313894181-audit-web-production.json",
+        "logLine": 5903,
+        "vulnerabilities": {
+          "info": 0,
+          "low": 14,
+          "moderate": 11,
+          "high": 0,
+          "critical": 0,
+          "total": 25
+        },
+        "dependencies": {
+          "prod": 249,
+          "dev": 207,
+          "optional": 128,
+          "peer": 1,
+          "peerOptional": 0,
+          "total": 506
+        }
+      },
+      {
+        "scope": "web-full",
+        "command": "npm audit --prefix apps/web --audit-level=high --json | tee .cache/dependency-audit/web-full.json",
+        "rawFile": "ci-50313894181-audit-web-full.json",
+        "logLine": 6595,
+        "vulnerabilities": {
+          "info": 0,
+          "low": 19,
+          "moderate": 12,
+          "high": 0,
+          "critical": 0,
+          "total": 31
+        },
+        "dependencies": {
+          "prod": 249,
+          "dev": 207,
+          "optional": 128,
+          "peer": 1,
+          "peerOptional": 0,
+          "total": 506
+        }
+      },
+      {
+        "scope": "sponsor-production",
+        "command": "npm audit --prefix apps/sponsor --omit=dev --audit-level=high --json | tee .cache/dependency-audit/sponsor-production.json",
+        "rawFile": "ci-50313894181-audit-sponsor-production.json",
+        "logLine": 7417,
+        "vulnerabilities": {
+          "info": 0,
+          "low": 13,
+          "moderate": 2,
+          "high": 0,
+          "critical": 0,
+          "total": 15
+        },
+        "dependencies": {
+          "prod": 91,
+          "dev": 88,
+          "optional": 126,
+          "peer": 0,
+          "peerOptional": 0,
+          "total": 244
+        }
+      },
+      {
+        "scope": "sponsor-full",
+        "command": "npm audit --prefix apps/sponsor --audit-level=high --json | tee .cache/dependency-audit/sponsor-full.json",
+        "rawFile": "ci-50313894181-audit-sponsor-full.json",
+        "logLine": 7773,
+        "vulnerabilities": {
+          "info": 0,
+          "low": 13,
+          "moderate": 2,
+          "high": 0,
+          "critical": 0,
+          "total": 15
+        },
+        "dependencies": {
+          "prod": 91,
+          "dev": 88,
+          "optional": 126,
+          "peer": 0,
+          "peerOptional": 0,
+          "total": 244
+        }
+      }
+    ],
+    "liveReadiness": [
+      {
+        "schema": "sejire/direct-network-readiness/v1",
+        "status": "PASS",
+        "checkedAt": "2026-12-18T14:23:07.051Z",
+        "readyNodes": 2,
+        "configuredNodes": 2,
+        "requiredReadyNodes": 2,
+        "readOnly": true,
+        "uploadAttempted": false,
+        "rawFile": "ci-50313894181-direct-api-readiness.json",
+        "nodes": [
+          {
+            "node": "https://arweave.net",
+            "readiness": "ready",
+            "checks": [
+              {
+                "name": "info",
+                "method": "GET",
+                "status": 200,
+                "ready": true,
+                "cors": true
+              },
+              {
+                "name": "anchor",
+                "method": "GET",
+                "status": 200,
+                "ready": true,
+                "cors": true
+              },
+              {
+                "name": "price",
+                "method": "GET",
+                "status": 200,
+                "ready": true,
+                "cors": true
+              },
+              {
+                "name": "transactionPreflight",
+                "method": "OPTIONS",
+                "status": 204,
+                "ready": true,
+                "cors": true
+              },
+              {
+                "name": "chunkPreflight",
+                "method": "OPTIONS",
+                "status": 204,
+                "ready": true,
+                "cors": true
+              }
+            ]
+          },
+          {
+            "node": "https://turbo-gateway.com",
+            "readiness": "ready",
+            "checks": [
+              {
+                "name": "info",
+                "method": "GET",
+                "status": 200,
+                "ready": true,
+                "cors": true
+              },
+              {
+                "name": "anchor",
+                "method": "GET",
+                "status": 200,
+                "ready": true,
+                "cors": true
+              },
+              {
+                "name": "price",
+                "method": "GET",
+                "status": 200,
+                "ready": true,
+                "cors": true
+              },
+              {
+                "name": "transactionPreflight",
+                "method": "OPTIONS",
+                "status": 204,
+                "ready": true,
+                "cors": true
+              },
+              {
+                "name": "chunkPreflight",
+                "method": "OPTIONS",
+                "status": 204,
+                "ready": true,
+                "cors": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "schema": "sejire/native-recovery-readiness/v1",
+        "status": "PASS",
+        "checkedAt": "2026-12-18T14:35:31.463Z",
+        "readyNodes": 2,
+        "configuredNodes": 2,
+        "requiredReadyNodes": 2,
+        "readOnly": true,
+        "uploadAttempted": false,
+        "rawFile": "ci-50313894181-native-recovery-readiness.json",
+        "nodes": [
+          {
+            "node": "https://arweave.net",
+            "ready": true,
+            "bytes": 28365,
+            "sha256": "19133b897f69e1f0d43a55217a00adee6b6dfefb73f0f6228008f5c8a702e6c8",
+            "cors": true
+          },
+          {
+            "node": "https://turbo-gateway.com",
+            "ready": true,
+            "bytes": 28365,
+            "sha256": "19133b897f69e1f0d43a55217a00adee6b6dfefb73f0f6228008f5c8a702e6c8",
+            "cors": true
+          }
+        ]
+      }
+    ]
+  },
+  "artifact": {
+    "id": 17234923615,
+    "name": "permaweb-static-release",
+    "size_in_bytes": 1271776,
+    "digest": "sha256:77683ea6631ebf9b69baae111e69e1526d835f4fe82400be2bffea549d6d0cbb",
+    "created_at": "2026-12-18T14:25:49Z",
+    "expires_at": "2027-03-18T14:19:05Z",
+    "expired": false,
+    "workflow_run": {
+      "id": 50313894181,
+      "repository_id": 1393130716,
+      "head_repository_id": 1393130716,
+      "head_branch": "feat/arweave-only-protocol-20261127",
+      "head_sha": "040fb8b9b0151fc684482f61163d46e092399395"
+    }
+  },
+  "acceptance": {
+    "status": "PASS",
+    "preparedAt": "2026-12-18T14:38:34.768Z",
+    "files": 41,
+    "totalBytes": 2922685,
+    "originalZipSha256": "77683ea6631ebf9b69baae111e69e1526d835f4fe82400be2bffea549d6d0cbb",
+    "provenance": {
+      "schema": "sejire/permaweb-provenance/v1",
+      "artifact": "permaweb-static-release",
+      "run": 50313894181,
+      "attempt": 1,
+      "artifactId": 17234923615,
+      "sourceCommit": "040fb8b9b0151fc684482f61163d46e092399395",
+      "publishedByCommit": "040fb8b9b0151fc684482f61163d46e092399395",
+      "profile": "decentralized-direct-arweave",
+      "zipSha256": "77683ea6631ebf9b69baae111e69e1526d835f4fe82400be2bffea549d6d0cbb",
+      "releaseManifestSha256": "61f112ed108aaed232a42ed9cc9361748a4f13d7783b7f292aec429b57e9d41d"
+    },
+    "postPreparationSourceHead": "040fb8b9b0151fc684482f61163d46e092399395"
+  },
+  "readyZip": {
+    "fileName": "sejire-arweave-only-040fb8b9-ready-20261218.zip",
+    "bytes": 1262424,
+    "sha256": "dc2c069c972ef8b0c96c6e93e657efdf34a55ca41c249a113adf53b93b33daed",
+    "files": 41,
+    "uncompressedBytes": 2922685,
+    "sourceCommit": "040fb8b9b0151fc684482f61163d46e092399395",
+    "originalCiZipSha256": "77683ea6631ebf9b69baae111e69e1526d835f4fe82400be2bffea549d6d0cbb",
+    "rootPathsVerified": true,
+    "byteIdentityVerified": true
+  },
+  "audits": {
+    "web-production": {
+      "auditReportVersion": 2,
+      "vulnerabilities": {
+        "@ardrive/turbo-sdk": {
+          "name": "@ardrive/turbo-sdk",
+          "severity": "moderate",
+          "isDirect": true,
+          "via": [
+            "@dha-team/arbundles",
+            "@solana/spl-token",
+            "@solana/web3.js"
+          ],
+          "effects": [],
+          "range": ">=1.8.0-alpha.1",
+          "nodes": [
+            "node_modules/@ardrive/turbo-sdk"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@dha-team/arbundles": {
+          "name": "@dha-team/arbundles",
+          "severity": "low",
+          "isDirect": true,
+          "via": [
+            "@ethersproject/hash",
+            "@ethersproject/providers",
+            "@ethersproject/signing-key",
+            "@ethersproject/transactions",
+            "@ethersproject/wallet",
+            "secp256k1"
+          ],
+          "effects": [
+            "@ardrive/turbo-sdk"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@dha-team/arbundles"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/abstract-provider": {
+          "name": "@ethersproject/abstract-provider",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/transactions"
+          ],
+          "effects": [
+            "@ethersproject/abstract-signer",
+            "@ethersproject/providers",
+            "@ethersproject/wallet"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@ethersproject/abstract-provider"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/abstract-signer": {
+          "name": "@ethersproject/abstract-signer",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-provider"
+          ],
+          "effects": [
+            "@ethersproject/hash",
+            "@ethersproject/hdnode",
+            "@ethersproject/json-wallets",
+            "@ethersproject/providers",
+            "@ethersproject/wallet"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@ethersproject/abstract-signer"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/hash": {
+          "name": "@ethersproject/hash",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-signer"
+          ],
+          "effects": [
+            "@dha-team/arbundles",
+            "@ethersproject/providers",
+            "@ethersproject/wallet",
+            "@ethersproject/wordlists"
+          ],
+          "range": "5.0.6 - 5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/hash",
+            "node_modules/@ethersproject/wordlists/node_modules/@ethersproject/hash"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/hdnode": {
+          "name": "@ethersproject/hdnode",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-signer",
+            "@ethersproject/signing-key",
+            "@ethersproject/transactions",
+            "@ethersproject/wordlists"
+          ],
+          "effects": [
+            "@ethersproject/json-wallets",
+            "@ethersproject/wallet"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@ethersproject/hdnode"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/json-wallets": {
+          "name": "@ethersproject/json-wallets",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-signer",
+            "@ethersproject/hdnode",
+            "@ethersproject/transactions"
+          ],
+          "effects": [
+            "@ethersproject/wallet"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@ethersproject/json-wallets"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/providers": {
+          "name": "@ethersproject/providers",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-provider",
+            "@ethersproject/abstract-signer",
+            "@ethersproject/hash",
+            "@ethersproject/transactions"
+          ],
+          "effects": [
+            "@dha-team/arbundles"
+          ],
+          "range": "<=5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/providers"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/signing-key": {
+          "name": "@ethersproject/signing-key",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "elliptic"
+          ],
+          "effects": [
+            "@dha-team/arbundles",
+            "@ethersproject/hdnode",
+            "@ethersproject/transactions",
+            "@ethersproject/wallet"
+          ],
+          "range": "<=5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/abstract-provider/node_modules/@ethersproject/signing-key",
+            "node_modules/@ethersproject/hdnode/node_modules/@ethersproject/signing-key",
+            "node_modules/@ethersproject/json-wallets/node_modules/@ethersproject/signing-key",
+            "node_modules/@ethersproject/signing-key"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/transactions": {
+          "name": "@ethersproject/transactions",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/signing-key"
+          ],
+          "effects": [
+            "@dha-team/arbundles",
+            "@ethersproject/abstract-provider",
+            "@ethersproject/hdnode",
+            "@ethersproject/json-wallets",
+            "@ethersproject/providers",
+            "@ethersproject/wallet"
+          ],
+          "range": "<=5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/abstract-provider/node_modules/@ethersproject/transactions",
+            "node_modules/@ethersproject/hdnode/node_modules/@ethersproject/transactions",
+            "node_modules/@ethersproject/json-wallets/node_modules/@ethersproject/transactions",
+            "node_modules/@ethersproject/transactions"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/wallet": {
+          "name": "@ethersproject/wallet",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-provider",
+            "@ethersproject/abstract-signer",
+            "@ethersproject/hash",
+            "@ethersproject/hdnode",
+            "@ethersproject/json-wallets",
+            "@ethersproject/signing-key",
+            "@ethersproject/transactions",
+            "@ethersproject/wordlists"
+          ],
+          "effects": [
+            "@dha-team/arbundles"
+          ],
+          "range": "<=5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/wallet"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/wordlists": {
+          "name": "@ethersproject/wordlists",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/hash"
+          ],
+          "effects": [
+            "@ethersproject/hdnode",
+            "@ethersproject/wallet"
+          ],
+          "range": "5.0.8 - 5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/wordlists"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@solana/buffer-layout-utils": {
+          "name": "@solana/buffer-layout-utils",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            "@solana/web3.js"
+          ],
+          "effects": [
+            "@solana/spl-token"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@solana/buffer-layout-utils"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@solana/spl-token": {
+          "name": "@solana/spl-token",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            "@solana/buffer-layout-utils",
+            "@solana/spl-token-group",
+            "@solana/spl-token-metadata",
+            "@solana/web3.js"
+          ],
+          "effects": [
+            "@ardrive/turbo-sdk"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@solana/spl-token"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@solana/spl-token-group": {
+          "name": "@solana/spl-token-group",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            "@solana/web3.js"
+          ],
+          "effects": [
+            "@solana/spl-token"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@solana/spl-token-group"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@solana/spl-token-metadata": {
+          "name": "@solana/spl-token-metadata",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            "@solana/web3.js"
+          ],
+          "effects": [
+            "@solana/spl-token"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@solana/spl-token-metadata"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@solana/web3.js": {
+          "name": "@solana/web3.js",
+          "severity": "moderate",
+          "isDirect": true,
+          "via": [
+            "jayson"
+          ],
+          "effects": [
+            "@ardrive/turbo-sdk",
+            "@solana/buffer-layout-utils",
+            "@solana/spl-token",
+            "@solana/spl-token-group",
+            "@solana/spl-token-metadata"
+          ],
+          "range": "<=0.0.0-pr-29130 || 0.0.4 - 1.99.0",
+          "nodes": [
+            "node_modules/@solana/web3.js"
+          ],
+          "fixAvailable": {
+            "name": "@solana/web3.js",
+            "version": "3.2.1",
+            "isSemVerMajor": true
+          }
+        },
+        "elliptic": {
+          "name": "elliptic",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            {
+              "source": 1112030,
+              "name": "elliptic",
+              "dependency": "elliptic",
+              "title": "Elliptic Uses a Cryptographic Primitive with a Risky Implementation",
+              "url": "https://github.com/advisories/GHSA-848j-6mx2-7j84",
+              "severity": "low",
+              "cwe": [
+                "CWE-1240"
+              ],
+              "cvss": {
+                "score": 5.6,
+                "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+              },
+              "range": "<=6.6.1"
+            }
+          ],
+          "effects": [
+            "@ethersproject/signing-key",
+            "secp256k1"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/elliptic"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "jayson": {
+          "name": "jayson",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            "stream-json",
+            "uuid"
+          ],
+          "effects": [
+            "@solana/web3.js"
+          ],
+          "range": "2.0.6 - 4.3.0",
+          "nodes": [
+            "node_modules/jayson"
+          ],
+          "fixAvailable": {
+            "name": "@solana/web3.js",
+            "version": "3.2.1",
+            "isSemVerMajor": true
+          }
+        },
+        "node-forge": {
+          "name": "node-forge",
+          "severity": "low",
+          "isDirect": true,
+          "via": [
+            {
+              "source": 1251036,
+              "name": "node-forge",
+              "dependency": "node-forge",
+              "title": "Forge: RSA multi-prime private keys are read as two-prime keys, and signatures leak a factor of the modulus",
+              "url": "https://github.com/advisories/GHSA-w73w-hhm4-q25p",
+              "severity": "low",
+              "cwe": [
+                "CWE-20",
+                "CWE-325"
+              ],
+              "cvss": {
+                "score": 3.7,
+                "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+              },
+              "range": "<=1.4.3"
+            }
+          ],
+          "effects": [],
+          "range": "<=1.4.3",
+          "nodes": [
+            "node_modules/node-forge"
+          ],
+          "fixAvailable": true
+        },
+        "qs": {
+          "name": "qs",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            {
+              "source": 1243687,
+              "name": "qs",
+              "dependency": "qs",
+              "title": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+              "url": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw",
+              "severity": "moderate",
+              "cwe": [
+                "CWE-248",
+                "CWE-704"
+              ],
+              "cvss": {
+                "score": 5.3,
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+              },
+              "range": ">=6.7.0 <=6.16.0"
+            }
+          ],
+          "effects": [],
+          "range": "6.7.0 - 6.16.0",
+          "nodes": [
+            "node_modules/qs"
+          ],
+          "fixAvailable": true
+        },
+        "secp256k1": {
+          "name": "secp256k1",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "elliptic"
+          ],
+          "effects": [
+            "@dha-team/arbundles"
+          ],
+          "range": ">=2.0.0",
+          "nodes": [
+            "node_modules/secp256k1"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "semver": {
+          "name": "semver",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            {
+              "source": 1253088,
+              "name": "semver",
+              "dependency": "semver",
+              "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+              "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+              "severity": "moderate",
+              "cwe": [
+                "CWE-400",
+                "CWE-770"
+              ],
+              "cvss": {
+                "score": 6.2,
+                "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "range": ">=7.0.0 <7.8.6"
+            }
+          ],
+          "effects": [],
+          "range": "7.0.0 - 7.8.5",
+          "nodes": [
+            "node_modules/semver"
+          ],
+          "fixAvailable": true
+        },
+        "stream-json": {
+          "name": "stream-json",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            {
+              "source": 1164823,
+              "name": "stream-json",
+              "dependency": "stream-json",
+              "title": "stream-json: pick/ignore/filter/replace filters are O(depth²) on nested input — small crafted JSON blocks the event loop for seconds→minutes (DoS)",
+              "url": "https://github.com/advisories/GHSA-528h-pc64-c93x",
+              "severity": "moderate",
+              "cwe": [
+                "CWE-407"
+              ],
+              "cvss": {
+                "score": 6.2,
+                "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "range": "<=3.4.0"
+            },
+            {
+              "source": 1241262,
+              "name": "stream-json",
+              "dependency": "stream-json",
+              "title": "stream-json: JSONC parser and verifier re-scan the whole accumulated comment on every input chunk",
+              "url": "https://github.com/advisories/GHSA-hqr4-qq8f-hg3x",
+              "severity": "moderate",
+              "cwe": [
+                "CWE-407"
+              ],
+              "cvss": {
+                "score": 6.2,
+                "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "range": "<=3.5.0"
+            },
+            {
+              "source": 1241263,
+              "name": "stream-json",
+              "dependency": "stream-json",
+              "title": "stream-json has a prototype pollution issue: Assembler writes this.current[this.key] on plain objects",
+              "url": "https://github.com/advisories/GHSA-mjw6-4jj6-33hc",
+              "severity": "moderate",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "cvss": {
+                "score": 5.1,
+                "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"
+              },
+              "range": "<3.6.0"
+            }
+          ],
+          "effects": [
+            "jayson"
+          ],
+          "range": "<=3.5.0",
+          "nodes": [
+            "node_modules/stream-json"
+          ],
+          "fixAvailable": {
+            "name": "@solana/web3.js",
+            "version": "3.2.1",
+            "isSemVerMajor": true
+          }
+        },
+        "uuid": {
+          "name": "uuid",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            {
+              "source": 1119441,
+              "name": "uuid",
+              "dependency": "uuid",
+              "title": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+              "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq",
+              "severity": "moderate",
+              "cwe": [
+                "CWE-787",
+                "CWE-1285"
+              ],
+              "cvss": {
+                "score": 7.5,
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+              },
+              "range": "<11.1.1"
+            }
+          ],
+          "effects": [
+            "jayson"
+          ],
+          "range": "<11.1.1",
+          "nodes": [
+            "node_modules/uuid"
+          ],
+          "fixAvailable": {
+            "name": "@solana/web3.js",
+            "version": "3.2.1",
+            "isSemVerMajor": true
+          }
+        }
+      },
+      "metadata": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 14,
+          "moderate": 11,
+          "high": 0,
+          "critical": 0,
+          "total": 25
+        },
+        "dependencies": {
+          "prod": 249,
+          "dev": 207,
+          "optional": 128,
+          "peer": 1,
+          "peerOptional": 0,
+          "total": 506
+        }
+      }
+    },
+    "web-full": {
+      "auditReportVersion": 2,
+      "vulnerabilities": {
+        "@ardrive/turbo-sdk": {
+          "name": "@ardrive/turbo-sdk",
+          "severity": "moderate",
+          "isDirect": true,
+          "via": [
+            "@dha-team/arbundles",
+            "@solana/spl-token",
+            "@solana/web3.js"
+          ],
+          "effects": [],
+          "range": ">=1.8.0-alpha.1",
+          "nodes": [
+            "node_modules/@ardrive/turbo-sdk"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@dha-team/arbundles": {
+          "name": "@dha-team/arbundles",
+          "severity": "low",
+          "isDirect": true,
+          "via": [
+            "@ethersproject/hash",
+            "@ethersproject/providers",
+            "@ethersproject/signing-key",
+            "@ethersproject/transactions",
+            "@ethersproject/wallet",
+            "secp256k1"
+          ],
+          "effects": [
+            "@ardrive/turbo-sdk"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@dha-team/arbundles"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/abstract-provider": {
+          "name": "@ethersproject/abstract-provider",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/transactions"
+          ],
+          "effects": [
+            "@ethersproject/abstract-signer",
+            "@ethersproject/providers",
+            "@ethersproject/wallet"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@ethersproject/abstract-provider"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/abstract-signer": {
+          "name": "@ethersproject/abstract-signer",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-provider"
+          ],
+          "effects": [
+            "@ethersproject/hash",
+            "@ethersproject/hdnode",
+            "@ethersproject/json-wallets",
+            "@ethersproject/providers",
+            "@ethersproject/wallet"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@ethersproject/abstract-signer"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/hash": {
+          "name": "@ethersproject/hash",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-signer"
+          ],
+          "effects": [
+            "@dha-team/arbundles",
+            "@ethersproject/providers",
+            "@ethersproject/wallet",
+            "@ethersproject/wordlists"
+          ],
+          "range": "5.0.6 - 5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/hash",
+            "node_modules/@ethersproject/wordlists/node_modules/@ethersproject/hash"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/hdnode": {
+          "name": "@ethersproject/hdnode",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-signer",
+            "@ethersproject/signing-key",
+            "@ethersproject/transactions",
+            "@ethersproject/wordlists"
+          ],
+          "effects": [
+            "@ethersproject/json-wallets",
+            "@ethersproject/wallet"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@ethersproject/hdnode"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/json-wallets": {
+          "name": "@ethersproject/json-wallets",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-signer",
+            "@ethersproject/hdnode",
+            "@ethersproject/transactions"
+          ],
+          "effects": [
+            "@ethersproject/wallet"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@ethersproject/json-wallets"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/providers": {
+          "name": "@ethersproject/providers",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-provider",
+            "@ethersproject/abstract-signer",
+            "@ethersproject/hash",
+            "@ethersproject/transactions"
+          ],
+          "effects": [
+            "@dha-team/arbundles"
+          ],
+          "range": "<=5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/providers"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/signing-key": {
+          "name": "@ethersproject/signing-key",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "elliptic"
+          ],
+          "effects": [
+            "@dha-team/arbundles",
+            "@ethersproject/hdnode",
+            "@ethersproject/transactions",
+            "@ethersproject/wallet"
+          ],
+          "range": "<=5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/abstract-provider/node_modules/@ethersproject/signing-key",
+            "node_modules/@ethersproject/hdnode/node_modules/@ethersproject/signing-key",
+            "node_modules/@ethersproject/json-wallets/node_modules/@ethersproject/signing-key",
+            "node_modules/@ethersproject/signing-key"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/transactions": {
+          "name": "@ethersproject/transactions",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/signing-key"
+          ],
+          "effects": [
+            "@dha-team/arbundles",
+            "@ethersproject/abstract-provider",
+            "@ethersproject/hdnode",
+            "@ethersproject/json-wallets",
+            "@ethersproject/providers",
+            "@ethersproject/wallet"
+          ],
+          "range": "<=5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/abstract-provider/node_modules/@ethersproject/transactions",
+            "node_modules/@ethersproject/hdnode/node_modules/@ethersproject/transactions",
+            "node_modules/@ethersproject/json-wallets/node_modules/@ethersproject/transactions",
+            "node_modules/@ethersproject/transactions"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/wallet": {
+          "name": "@ethersproject/wallet",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-provider",
+            "@ethersproject/abstract-signer",
+            "@ethersproject/hash",
+            "@ethersproject/hdnode",
+            "@ethersproject/json-wallets",
+            "@ethersproject/signing-key",
+            "@ethersproject/transactions",
+            "@ethersproject/wordlists"
+          ],
+          "effects": [
+            "@dha-team/arbundles"
+          ],
+          "range": "<=5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/wallet"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@ethersproject/wordlists": {
+          "name": "@ethersproject/wordlists",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/hash"
+          ],
+          "effects": [
+            "@ethersproject/hdnode",
+            "@ethersproject/wallet"
+          ],
+          "range": "5.0.8 - 5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/wordlists"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@solana/buffer-layout-utils": {
+          "name": "@solana/buffer-layout-utils",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            "@solana/web3.js"
+          ],
+          "effects": [
+            "@solana/spl-token"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@solana/buffer-layout-utils"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@solana/spl-token": {
+          "name": "@solana/spl-token",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            "@solana/buffer-layout-utils",
+            "@solana/spl-token-group",
+            "@solana/spl-token-metadata",
+            "@solana/web3.js"
+          ],
+          "effects": [
+            "@ardrive/turbo-sdk"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@solana/spl-token"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@solana/spl-token-group": {
+          "name": "@solana/spl-token-group",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            "@solana/web3.js"
+          ],
+          "effects": [
+            "@solana/spl-token"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@solana/spl-token-group"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@solana/spl-token-metadata": {
+          "name": "@solana/spl-token-metadata",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            "@solana/web3.js"
+          ],
+          "effects": [
+            "@solana/spl-token"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@solana/spl-token-metadata"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "@solana/web3.js": {
+          "name": "@solana/web3.js",
+          "severity": "moderate",
+          "isDirect": true,
+          "via": [
+            "jayson"
+          ],
+          "effects": [
+            "@ardrive/turbo-sdk",
+            "@solana/buffer-layout-utils",
+            "@solana/spl-token",
+            "@solana/spl-token-group",
+            "@solana/spl-token-metadata"
+          ],
+          "range": "<=0.0.0-pr-29130 || 0.0.4 - 1.99.0",
+          "nodes": [
+            "node_modules/@solana/web3.js"
+          ],
+          "fixAvailable": {
+            "name": "@solana/web3.js",
+            "version": "3.2.1",
+            "isSemVerMajor": true
+          }
+        },
+        "browserify-sign": {
+          "name": "browserify-sign",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "elliptic"
+          ],
+          "effects": [
+            "crypto-browserify"
+          ],
+          "range": ">=2.4.0",
+          "nodes": [
+            "node_modules/browserify-sign"
+          ],
+          "fixAvailable": {
+            "name": "vite-plugin-node-polyfills",
+            "version": "0.2.0",
+            "isSemVerMajor": true
+          }
+        },
+        "create-ecdh": {
+          "name": "create-ecdh",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "elliptic"
+          ],
+          "effects": [
+            "crypto-browserify"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/create-ecdh"
+          ],
+          "fixAvailable": {
+            "name": "vite-plugin-node-polyfills",
+            "version": "0.2.0",
+            "isSemVerMajor": true
+          }
+        },
+        "crypto-browserify": {
+          "name": "crypto-browserify",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "browserify-sign",
+            "create-ecdh"
+          ],
+          "effects": [
+            "node-stdlib-browser"
+          ],
+          "range": ">=3.4.0",
+          "nodes": [
+            "node_modules/crypto-browserify"
+          ],
+          "fixAvailable": {
+            "name": "vite-plugin-node-polyfills",
+            "version": "0.2.0",
+            "isSemVerMajor": true
+          }
+        },
+        "elliptic": {
+          "name": "elliptic",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            {
+              "source": 1112030,
+              "name": "elliptic",
+              "dependency": "elliptic",
+              "title": "Elliptic Uses a Cryptographic Primitive with a Risky Implementation",
+              "url": "https://github.com/advisories/GHSA-848j-6mx2-7j84",
+              "severity": "low",
+              "cwe": [
+                "CWE-1240"
+              ],
+              "cvss": {
+                "score": 5.6,
+                "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+              },
+              "range": "<=6.6.1"
+            }
+          ],
+          "effects": [
+            "@ethersproject/signing-key",
+            "browserify-sign",
+            "create-ecdh",
+            "secp256k1"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/elliptic"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "jayson": {
+          "name": "jayson",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            "stream-json",
+            "uuid"
+          ],
+          "effects": [
+            "@solana/web3.js"
+          ],
+          "range": "2.0.6 - 4.3.0",
+          "nodes": [
+            "node_modules/jayson"
+          ],
+          "fixAvailable": {
+            "name": "@solana/web3.js",
+            "version": "3.2.1",
+            "isSemVerMajor": true
+          }
+        },
+        "node-forge": {
+          "name": "node-forge",
+          "severity": "low",
+          "isDirect": true,
+          "via": [
+            {
+              "source": 1251036,
+              "name": "node-forge",
+              "dependency": "node-forge",
+              "title": "Forge: RSA multi-prime private keys are read as two-prime keys, and signatures leak a factor of the modulus",
+              "url": "https://github.com/advisories/GHSA-w73w-hhm4-q25p",
+              "severity": "low",
+              "cwe": [
+                "CWE-20",
+                "CWE-325"
+              ],
+              "cvss": {
+                "score": 3.7,
+                "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+              },
+              "range": "<=1.4.3"
+            }
+          ],
+          "effects": [],
+          "range": "<=1.4.3",
+          "nodes": [
+            "node_modules/node-forge"
+          ],
+          "fixAvailable": true
+        },
+        "node-stdlib-browser": {
+          "name": "node-stdlib-browser",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "crypto-browserify"
+          ],
+          "effects": [
+            "vite-plugin-node-polyfills"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/node-stdlib-browser"
+          ],
+          "fixAvailable": {
+            "name": "vite-plugin-node-polyfills",
+            "version": "0.2.0",
+            "isSemVerMajor": true
+          }
+        },
+        "pbkdf2": {
+          "name": "pbkdf2",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            {
+              "source": 1241333,
+              "name": "pbkdf2",
+              "dependency": "pbkdf2",
+              "title": "pbkdf2 rehashes long passwords on every iteration, enabling denial of service",
+              "url": "https://github.com/advisories/GHSA-477h-4r7f-fvrx",
+              "severity": "moderate",
+              "cwe": [
+                "CWE-400"
+              ],
+              "cvss": {
+                "score": 3.7,
+                "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+              },
+              "range": "<=3.1.6"
+            }
+          ],
+          "effects": [],
+          "range": "<=3.1.6",
+          "nodes": [
+            "node_modules/pbkdf2"
+          ],
+          "fixAvailable": true
+        },
+        "qs": {
+          "name": "qs",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            {
+              "source": 1243687,
+              "name": "qs",
+              "dependency": "qs",
+              "title": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+              "url": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw",
+              "severity": "moderate",
+              "cwe": [
+                "CWE-248",
+                "CWE-704"
+              ],
+              "cvss": {
+                "score": 5.3,
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+              },
+              "range": ">=6.7.0 <=6.16.0"
+            }
+          ],
+          "effects": [],
+          "range": "6.7.0 - 6.16.0",
+          "nodes": [
+            "node_modules/qs"
+          ],
+          "fixAvailable": true
+        },
+        "secp256k1": {
+          "name": "secp256k1",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "elliptic"
+          ],
+          "effects": [
+            "@dha-team/arbundles"
+          ],
+          "range": ">=2.0.0",
+          "nodes": [
+            "node_modules/secp256k1"
+          ],
+          "fixAvailable": {
+            "name": "@ardrive/turbo-sdk",
+            "version": "1.17.0",
+            "isSemVerMajor": true
+          }
+        },
+        "semver": {
+          "name": "semver",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            {
+              "source": 1253088,
+              "name": "semver",
+              "dependency": "semver",
+              "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+              "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+              "severity": "moderate",
+              "cwe": [
+                "CWE-400",
+                "CWE-770"
+              ],
+              "cvss": {
+                "score": 6.2,
+                "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "range": ">=7.0.0 <7.8.6"
+            }
+          ],
+          "effects": [],
+          "range": "7.0.0 - 7.8.5",
+          "nodes": [
+            "node_modules/semver"
+          ],
+          "fixAvailable": true
+        },
+        "stream-json": {
+          "name": "stream-json",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            {
+              "source": 1164823,
+              "name": "stream-json",
+              "dependency": "stream-json",
+              "title": "stream-json: pick/ignore/filter/replace filters are O(depth²) on nested input — small crafted JSON blocks the event loop for seconds→minutes (DoS)",
+              "url": "https://github.com/advisories/GHSA-528h-pc64-c93x",
+              "severity": "moderate",
+              "cwe": [
+                "CWE-407"
+              ],
+              "cvss": {
+                "score": 6.2,
+                "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "range": "<=3.4.0"
+            },
+            {
+              "source": 1241262,
+              "name": "stream-json",
+              "dependency": "stream-json",
+              "title": "stream-json: JSONC parser and verifier re-scan the whole accumulated comment on every input chunk",
+              "url": "https://github.com/advisories/GHSA-hqr4-qq8f-hg3x",
+              "severity": "moderate",
+              "cwe": [
+                "CWE-407"
+              ],
+              "cvss": {
+                "score": 6.2,
+                "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "range": "<=3.5.0"
+            },
+            {
+              "source": 1241263,
+              "name": "stream-json",
+              "dependency": "stream-json",
+              "title": "stream-json has a prototype pollution issue: Assembler writes this.current[this.key] on plain objects",
+              "url": "https://github.com/advisories/GHSA-mjw6-4jj6-33hc",
+              "severity": "moderate",
+              "cwe": [
+                "CWE-1321"
+              ],
+              "cvss": {
+                "score": 5.1,
+                "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"
+              },
+              "range": "<3.6.0"
+            }
+          ],
+          "effects": [
+            "jayson"
+          ],
+          "range": "<=3.5.0",
+          "nodes": [
+            "node_modules/stream-json"
+          ],
+          "fixAvailable": {
+            "name": "@solana/web3.js",
+            "version": "3.2.1",
+            "isSemVerMajor": true
+          }
+        },
+        "uuid": {
+          "name": "uuid",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            {
+              "source": 1119441,
+              "name": "uuid",
+              "dependency": "uuid",
+              "title": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+              "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq",
+              "severity": "moderate",
+              "cwe": [
+                "CWE-787",
+                "CWE-1285"
+              ],
+              "cvss": {
+                "score": 7.5,
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+              },
+              "range": "<11.1.1"
+            }
+          ],
+          "effects": [
+            "jayson"
+          ],
+          "range": "<11.1.1",
+          "nodes": [
+            "node_modules/uuid"
+          ],
+          "fixAvailable": {
+            "name": "@solana/web3.js",
+            "version": "3.2.1",
+            "isSemVerMajor": true
+          }
+        },
+        "vite-plugin-node-polyfills": {
+          "name": "vite-plugin-node-polyfills",
+          "severity": "low",
+          "isDirect": true,
+          "via": [
+            "node-stdlib-browser"
+          ],
+          "effects": [],
+          "range": ">=0.3.0",
+          "nodes": [
+            "node_modules/vite-plugin-node-polyfills"
+          ],
+          "fixAvailable": {
+            "name": "vite-plugin-node-polyfills",
+            "version": "0.2.0",
+            "isSemVerMajor": true
+          }
+        }
+      },
+      "metadata": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 19,
+          "moderate": 12,
+          "high": 0,
+          "critical": 0,
+          "total": 31
+        },
+        "dependencies": {
+          "prod": 249,
+          "dev": 207,
+          "optional": 128,
+          "peer": 1,
+          "peerOptional": 0,
+          "total": 506
+        }
+      }
+    },
+    "sponsor-production": {
+      "auditReportVersion": 2,
+      "vulnerabilities": {
+        "@dha-team/arbundles": {
+          "name": "@dha-team/arbundles",
+          "severity": "low",
+          "isDirect": true,
+          "via": [
+            "@ethersproject/hash",
+            "@ethersproject/providers",
+            "@ethersproject/signing-key",
+            "@ethersproject/transactions",
+            "@ethersproject/wallet",
+            "secp256k1"
+          ],
+          "effects": [],
+          "range": "*",
+          "nodes": [
+            "node_modules/@dha-team/arbundles"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/abstract-provider": {
+          "name": "@ethersproject/abstract-provider",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/transactions"
+          ],
+          "effects": [
+            "@ethersproject/abstract-signer",
+            "@ethersproject/providers",
+            "@ethersproject/wallet"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@ethersproject/abstract-provider"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/abstract-signer": {
+          "name": "@ethersproject/abstract-signer",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-provider"
+          ],
+          "effects": [
+            "@ethersproject/hash",
+            "@ethersproject/hdnode",
+            "@ethersproject/json-wallets",
+            "@ethersproject/providers",
+            "@ethersproject/wallet"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@ethersproject/abstract-signer"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/hash": {
+          "name": "@ethersproject/hash",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-signer"
+          ],
+          "effects": [
+            "@dha-team/arbundles",
+            "@ethersproject/providers",
+            "@ethersproject/wallet",
+            "@ethersproject/wordlists"
+          ],
+          "range": "5.0.6 - 5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/hash",
+            "node_modules/@ethersproject/wordlists/node_modules/@ethersproject/hash"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/hdnode": {
+          "name": "@ethersproject/hdnode",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-signer",
+            "@ethersproject/signing-key",
+            "@ethersproject/transactions",
+            "@ethersproject/wordlists"
+          ],
+          "effects": [
+            "@ethersproject/json-wallets",
+            "@ethersproject/wallet"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@ethersproject/hdnode"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/json-wallets": {
+          "name": "@ethersproject/json-wallets",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-signer",
+            "@ethersproject/hdnode",
+            "@ethersproject/transactions"
+          ],
+          "effects": [
+            "@ethersproject/wallet"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@ethersproject/json-wallets"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/providers": {
+          "name": "@ethersproject/providers",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-provider",
+            "@ethersproject/abstract-signer",
+            "@ethersproject/hash",
+            "@ethersproject/transactions"
+          ],
+          "effects": [
+            "@dha-team/arbundles"
+          ],
+          "range": "<=5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/providers"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/signing-key": {
+          "name": "@ethersproject/signing-key",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "elliptic"
+          ],
+          "effects": [
+            "@dha-team/arbundles",
+            "@ethersproject/hdnode",
+            "@ethersproject/transactions",
+            "@ethersproject/wallet"
+          ],
+          "range": "<=5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/abstract-provider/node_modules/@ethersproject/signing-key",
+            "node_modules/@ethersproject/hdnode/node_modules/@ethersproject/signing-key",
+            "node_modules/@ethersproject/json-wallets/node_modules/@ethersproject/signing-key",
+            "node_modules/@ethersproject/signing-key"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/transactions": {
+          "name": "@ethersproject/transactions",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/signing-key"
+          ],
+          "effects": [
+            "@dha-team/arbundles",
+            "@ethersproject/abstract-provider",
+            "@ethersproject/hdnode",
+            "@ethersproject/json-wallets",
+            "@ethersproject/providers",
+            "@ethersproject/wallet"
+          ],
+          "range": "<=5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/abstract-provider/node_modules/@ethersproject/transactions",
+            "node_modules/@ethersproject/hdnode/node_modules/@ethersproject/transactions",
+            "node_modules/@ethersproject/json-wallets/node_modules/@ethersproject/transactions",
+            "node_modules/@ethersproject/transactions"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/wallet": {
+          "name": "@ethersproject/wallet",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-provider",
+            "@ethersproject/abstract-signer",
+            "@ethersproject/hash",
+            "@ethersproject/hdnode",
+            "@ethersproject/json-wallets",
+            "@ethersproject/signing-key",
+            "@ethersproject/transactions",
+            "@ethersproject/wordlists"
+          ],
+          "effects": [
+            "@dha-team/arbundles"
+          ],
+          "range": "<=5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/wallet"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/wordlists": {
+          "name": "@ethersproject/wordlists",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/hash"
+          ],
+          "effects": [
+            "@ethersproject/hdnode",
+            "@ethersproject/wallet"
+          ],
+          "range": "5.0.8 - 5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/wordlists"
+          ],
+          "fixAvailable": false
+        },
+        "elliptic": {
+          "name": "elliptic",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            {
+              "source": 1112030,
+              "name": "elliptic",
+              "dependency": "elliptic",
+              "title": "Elliptic Uses a Cryptographic Primitive with a Risky Implementation",
+              "url": "https://github.com/advisories/GHSA-848j-6mx2-7j84",
+              "severity": "low",
+              "cwe": [
+                "CWE-1240"
+              ],
+              "cvss": {
+                "score": 5.6,
+                "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+              },
+              "range": "<=6.6.1"
+            }
+          ],
+          "effects": [
+            "@ethersproject/signing-key",
+            "secp256k1"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/elliptic"
+          ],
+          "fixAvailable": false
+        },
+        "qs": {
+          "name": "qs",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            {
+              "source": 1243687,
+              "name": "qs",
+              "dependency": "qs",
+              "title": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+              "url": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw",
+              "severity": "moderate",
+              "cwe": [
+                "CWE-248",
+                "CWE-704"
+              ],
+              "cvss": {
+                "score": 5.3,
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+              },
+              "range": ">=6.7.0 <=6.16.0"
+            }
+          ],
+          "effects": [],
+          "range": "6.7.0 - 6.16.0",
+          "nodes": [
+            "node_modules/qs"
+          ],
+          "fixAvailable": true
+        },
+        "secp256k1": {
+          "name": "secp256k1",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "elliptic"
+          ],
+          "effects": [
+            "@dha-team/arbundles"
+          ],
+          "range": ">=2.0.0",
+          "nodes": [
+            "node_modules/secp256k1"
+          ],
+          "fixAvailable": false
+        },
+        "semver": {
+          "name": "semver",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            {
+              "source": 1253088,
+              "name": "semver",
+              "dependency": "semver",
+              "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+              "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+              "severity": "moderate",
+              "cwe": [
+                "CWE-400",
+                "CWE-770"
+              ],
+              "cvss": {
+                "score": 6.2,
+                "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "range": ">=7.0.0 <7.8.6"
+            }
+          ],
+          "effects": [],
+          "range": "7.0.0 - 7.8.5",
+          "nodes": [
+            "node_modules/semver"
+          ],
+          "fixAvailable": true
+        }
+      },
+      "metadata": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 13,
+          "moderate": 2,
+          "high": 0,
+          "critical": 0,
+          "total": 15
+        },
+        "dependencies": {
+          "prod": 91,
+          "dev": 88,
+          "optional": 126,
+          "peer": 0,
+          "peerOptional": 0,
+          "total": 244
+        }
+      }
+    },
+    "sponsor-full": {
+      "auditReportVersion": 2,
+      "vulnerabilities": {
+        "@dha-team/arbundles": {
+          "name": "@dha-team/arbundles",
+          "severity": "low",
+          "isDirect": true,
+          "via": [
+            "@ethersproject/hash",
+            "@ethersproject/providers",
+            "@ethersproject/signing-key",
+            "@ethersproject/transactions",
+            "@ethersproject/wallet",
+            "secp256k1"
+          ],
+          "effects": [],
+          "range": "*",
+          "nodes": [
+            "node_modules/@dha-team/arbundles"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/abstract-provider": {
+          "name": "@ethersproject/abstract-provider",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/transactions"
+          ],
+          "effects": [
+            "@ethersproject/abstract-signer",
+            "@ethersproject/providers",
+            "@ethersproject/wallet"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@ethersproject/abstract-provider"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/abstract-signer": {
+          "name": "@ethersproject/abstract-signer",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-provider"
+          ],
+          "effects": [
+            "@ethersproject/hash",
+            "@ethersproject/hdnode",
+            "@ethersproject/json-wallets",
+            "@ethersproject/providers",
+            "@ethersproject/wallet"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@ethersproject/abstract-signer"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/hash": {
+          "name": "@ethersproject/hash",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-signer"
+          ],
+          "effects": [
+            "@dha-team/arbundles",
+            "@ethersproject/providers",
+            "@ethersproject/wallet",
+            "@ethersproject/wordlists"
+          ],
+          "range": "5.0.6 - 5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/hash",
+            "node_modules/@ethersproject/wordlists/node_modules/@ethersproject/hash"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/hdnode": {
+          "name": "@ethersproject/hdnode",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-signer",
+            "@ethersproject/signing-key",
+            "@ethersproject/transactions",
+            "@ethersproject/wordlists"
+          ],
+          "effects": [
+            "@ethersproject/json-wallets",
+            "@ethersproject/wallet"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@ethersproject/hdnode"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/json-wallets": {
+          "name": "@ethersproject/json-wallets",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-signer",
+            "@ethersproject/hdnode",
+            "@ethersproject/transactions"
+          ],
+          "effects": [
+            "@ethersproject/wallet"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/@ethersproject/json-wallets"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/providers": {
+          "name": "@ethersproject/providers",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-provider",
+            "@ethersproject/abstract-signer",
+            "@ethersproject/hash",
+            "@ethersproject/transactions"
+          ],
+          "effects": [
+            "@dha-team/arbundles"
+          ],
+          "range": "<=5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/providers"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/signing-key": {
+          "name": "@ethersproject/signing-key",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "elliptic"
+          ],
+          "effects": [
+            "@dha-team/arbundles",
+            "@ethersproject/hdnode",
+            "@ethersproject/transactions",
+            "@ethersproject/wallet"
+          ],
+          "range": "<=5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/abstract-provider/node_modules/@ethersproject/signing-key",
+            "node_modules/@ethersproject/hdnode/node_modules/@ethersproject/signing-key",
+            "node_modules/@ethersproject/json-wallets/node_modules/@ethersproject/signing-key",
+            "node_modules/@ethersproject/signing-key"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/transactions": {
+          "name": "@ethersproject/transactions",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/signing-key"
+          ],
+          "effects": [
+            "@dha-team/arbundles",
+            "@ethersproject/abstract-provider",
+            "@ethersproject/hdnode",
+            "@ethersproject/json-wallets",
+            "@ethersproject/providers",
+            "@ethersproject/wallet"
+          ],
+          "range": "<=5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/abstract-provider/node_modules/@ethersproject/transactions",
+            "node_modules/@ethersproject/hdnode/node_modules/@ethersproject/transactions",
+            "node_modules/@ethersproject/json-wallets/node_modules/@ethersproject/transactions",
+            "node_modules/@ethersproject/transactions"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/wallet": {
+          "name": "@ethersproject/wallet",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/abstract-provider",
+            "@ethersproject/abstract-signer",
+            "@ethersproject/hash",
+            "@ethersproject/hdnode",
+            "@ethersproject/json-wallets",
+            "@ethersproject/signing-key",
+            "@ethersproject/transactions",
+            "@ethersproject/wordlists"
+          ],
+          "effects": [
+            "@dha-team/arbundles"
+          ],
+          "range": "<=5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/wallet"
+          ],
+          "fixAvailable": false
+        },
+        "@ethersproject/wordlists": {
+          "name": "@ethersproject/wordlists",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "@ethersproject/hash"
+          ],
+          "effects": [
+            "@ethersproject/hdnode",
+            "@ethersproject/wallet"
+          ],
+          "range": "5.0.8 - 5.8.0",
+          "nodes": [
+            "node_modules/@ethersproject/wordlists"
+          ],
+          "fixAvailable": false
+        },
+        "elliptic": {
+          "name": "elliptic",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            {
+              "source": 1112030,
+              "name": "elliptic",
+              "dependency": "elliptic",
+              "title": "Elliptic Uses a Cryptographic Primitive with a Risky Implementation",
+              "url": "https://github.com/advisories/GHSA-848j-6mx2-7j84",
+              "severity": "low",
+              "cwe": [
+                "CWE-1240"
+              ],
+              "cvss": {
+                "score": 5.6,
+                "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+              },
+              "range": "<=6.6.1"
+            }
+          ],
+          "effects": [
+            "@ethersproject/signing-key",
+            "secp256k1"
+          ],
+          "range": "*",
+          "nodes": [
+            "node_modules/elliptic"
+          ],
+          "fixAvailable": false
+        },
+        "qs": {
+          "name": "qs",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            {
+              "source": 1243687,
+              "name": "qs",
+              "dependency": "qs",
+              "title": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+              "url": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw",
+              "severity": "moderate",
+              "cwe": [
+                "CWE-248",
+                "CWE-704"
+              ],
+              "cvss": {
+                "score": 5.3,
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+              },
+              "range": ">=6.7.0 <=6.16.0"
+            }
+          ],
+          "effects": [],
+          "range": "6.7.0 - 6.16.0",
+          "nodes": [
+            "node_modules/qs"
+          ],
+          "fixAvailable": true
+        },
+        "secp256k1": {
+          "name": "secp256k1",
+          "severity": "low",
+          "isDirect": false,
+          "via": [
+            "elliptic"
+          ],
+          "effects": [
+            "@dha-team/arbundles"
+          ],
+          "range": ">=2.0.0",
+          "nodes": [
+            "node_modules/secp256k1"
+          ],
+          "fixAvailable": false
+        },
+        "semver": {
+          "name": "semver",
+          "severity": "moderate",
+          "isDirect": false,
+          "via": [
+            {
+              "source": 1253088,
+              "name": "semver",
+              "dependency": "semver",
+              "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+              "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+              "severity": "moderate",
+              "cwe": [
+                "CWE-400",
+                "CWE-770"
+              ],
+              "cvss": {
+                "score": 6.2,
+                "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "range": ">=7.0.0 <7.8.6"
+            }
+          ],
+          "effects": [],
+          "range": "7.0.0 - 7.8.5",
+          "nodes": [
+            "node_modules/semver"
+          ],
+          "fixAvailable": true
+        }
+      },
+      "metadata": {
+        "vulnerabilities": {
+          "info": 0,
+          "low": 13,
+          "moderate": 2,
+          "high": 0,
+          "critical": 0,
+          "total": 15
+        },
+        "dependencies": {
+          "prod": 91,
+          "dev": 88,
+          "optional": 126,
+          "peer": 0,
+          "peerOptional": 0,
+          "total": 244
+        }
+      }
+    }
+  },
+  "acceptedBundleModerateReachability": {
+    "sourceCommit": "040fb8b9b0151fc684482f61163d46e092399395",
+    "moduleCount": 340,
+    "chunks": 10,
+    "fullAuditModeratePackages": [
+      "@ardrive/turbo-sdk",
+      "@solana/buffer-layout-utils",
+      "@solana/spl-token",
+      "@solana/spl-token-group",
+      "@solana/spl-token-metadata",
+      "@solana/web3.js",
+      "jayson",
+      "pbkdf2",
+      "qs",
+      "semver",
+      "stream-json",
+      "uuid"
+    ],
+    "matches": {
+      "@ardrive/turbo-sdk": [],
+      "@solana/buffer-layout-utils": [],
+      "@solana/spl-token": [],
+      "@solana/spl-token-group": [],
+      "@solana/spl-token-metadata": [],
+      "@solana/web3.js": [],
+      "jayson": [],
+      "pbkdf2": [],
+      "qs": [],
+      "semver": [],
+      "stream-json": [],
+      "uuid": []
+    },
+    "scope": "Exact accepted CI bundle module graph; this is not a guarantee about future dependencies or separate legacy profiles."
+  },
+  "nativePlan": {
+    "schema": "sejire/native-publication-plan/v1",
+    "sourceCommit": "040fb8b9b0151fc684482f61163d46e092399395",
+    "releaseManifestSha256": "61f112ed108aaed232a42ed9cc9361748a4f13d7783b7f292aec429b57e9d41d",
+    "profile": "decentralized-direct-arweave",
+    "storageNetwork": "arweave.N.1",
+    "transport": "native-arweave-http",
+    "funding": "owner-ar-wallet",
+    "files": [
+      {
+        "path": "404.html",
+        "bytes": 2132,
+        "sha256": "84800ff2ab6f4d0fc479d24bacdb327087935da61661d7f0c1aa093b77da7db4",
+        "contentType": "text/html; charset=utf-8"
+      },
+      {
+        "path": "assets/NotoSans-Bold-axMicgqH.ttf",
+        "bytes": 575740,
+        "sha256": "c976e4b1b99edc88775377fcc21692ca4bfa46b6d6ca6522bfda505b28ff9d6a",
+        "contentType": "font/ttf"
+      },
+      {
+        "path": "assets/NotoSans-Regular-Dpf_lrdO.ttf",
+        "bytes": 569208,
+        "sha256": "b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5",
+        "contentType": "font/ttf"
+      },
+      {
+        "path": "assets/classicTreePdf-Bw_mD3cK.js",
+        "bytes": 4215,
+        "sha256": "bcb6c88919899d9dbf30464a195222f4793be295fbe5dd44039eb980e94dc459",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "assets/html2canvas-B0nUEnH5.js",
+        "bytes": 199565,
+        "sha256": "b55f1740bf047d76f728b4b073eeace6337890cf7302ed3929fcfe8f21cb8780",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "assets/index-BP87ByaI.js",
+        "bytes": 512292,
+        "sha256": "1fcd653331db7fa4a20379eff30de26d3d233b600006834d904ff17d9a5b72f4",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "assets/index-t8uKO692.css",
+        "bytes": 41927,
+        "sha256": "10cf1a953f2c561e87dc281afbb3f73f3cb01a0622b881b40ebe8abb7b92ed77",
+        "contentType": "text/css; charset=utf-8"
+      },
+      {
+        "path": "assets/index.es-C51wQ9Jz.js",
+        "bytes": 151395,
+        "sha256": "d46112d40a5e6703473cf89268c300a13041d7e4f74030c65f501995185185bf",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "assets/pdf-vendor-7b0bmxb-.js",
+        "bytes": 400365,
+        "sha256": "2ba9225f78d2013bc70028388409d335125b7565d9082ce4cb105f37f9180413",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "assets/purify.es-B94p-_mZ.js",
+        "bytes": 30079,
+        "sha256": "159c6ade299e22f2c123a6bfca997d90e328f0496b8a86b9c3b99cac6db441aa",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "assets/rolldown-runtime-BgaNhQyE.js",
+        "bytes": 785,
+        "sha256": "d43d78cdecb2fcc96488c7cf92e38b917085a254a60ff17a554163ace62c541c",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "assets/shezhirePdf-CNljOfuz.js",
+        "bytes": 13672,
+        "sha256": "62c5dfe7571e21e53248dfbf66b38bdc7ece0b00dc68760a61dc9b534dea2066",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "assets/textLayout-Pm1CrBtu.js",
+        "bytes": 8626,
+        "sha256": "5a55f1569300f8aec46e830b676293bbfce250caab98a1475328cd1b06e5dc79",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "assets/wallet-DZ-AkEcU.js",
+        "bytes": 78937,
+        "sha256": "a5e79cd5b4b1c81ccb6ed9b37bf0e7a09b483cb76593ca1c97333ccb02636e8e",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "assets/work-sans-latin-400-normal-DE1_0GuN.woff",
+        "bytes": 25240,
+        "sha256": "facad8d73150d94fa019a8535f4e7dfc18424e31f4510e78f415778a25b753c0",
+        "contentType": "font/woff"
+      },
+      {
+        "path": "assets/work-sans-latin-400-normal-jUejSri3.woff2",
+        "bytes": 19900,
+        "sha256": "418b06936717d2e9b6c7a1fb61acb7e2f40030be4b230452f96505230e7b6b41",
+        "contentType": "font/woff2"
+      },
+      {
+        "path": "assets/work-sans-latin-700-normal-CEeo_t6l.woff2",
+        "bytes": 20840,
+        "sha256": "c1e51267967030c3d8893931aa3b2e087b9caf44332cf7c384f4f4c22da0dadc",
+        "contentType": "font/woff2"
+      },
+      {
+        "path": "assets/work-sans-latin-700-normal-mDs79oer.woff",
+        "bytes": 26176,
+        "sha256": "74d2b77da25670bf239c8f53d3ff76247fcf744dfabccf90d611d8bc0b6d962d",
+        "contentType": "font/woff"
+      },
+      {
+        "path": "assets/work-sans-latin-ext-400-normal-j7TZlk-s.woff",
+        "bytes": 21116,
+        "sha256": "f6a1556cade62e1d995df243b82c1dfa3c16dd37e23308916c12accaf17ea06a",
+        "contentType": "font/woff"
+      },
+      {
+        "path": "assets/work-sans-latin-ext-400-normal-zfQnhXzv.woff2",
+        "bytes": 15296,
+        "sha256": "7b2538119da8724c4678021a93a1b1959c0d9c99444e3c6871381ec89fba5949",
+        "contentType": "font/woff2"
+      },
+      {
+        "path": "assets/work-sans-latin-ext-700-normal-BP8nCPzd.woff",
+        "bytes": 22100,
+        "sha256": "f4bdf60df3cf569e3f57126e83dedab7e529665a065599e77a1855b00c2de68e",
+        "contentType": "font/woff"
+      },
+      {
+        "path": "assets/work-sans-latin-ext-700-normal-Bc0iTajH.woff2",
+        "bytes": 16168,
+        "sha256": "b7c35cff11db7f3ad72fe2176036f4c9c084656fbc3615acb87767b5fdc0b00c",
+        "contentType": "font/woff2"
+      },
+      {
+        "path": "assets/work-sans-vietnamese-400-normal-BxGuknnG.woff2",
+        "bytes": 5020,
+        "sha256": "dd780ff7f679354e436b1e5b52c89e4843500e7ec36bb237e5c1d73fc89ef149",
+        "contentType": "font/woff2"
+      },
+      {
+        "path": "assets/work-sans-vietnamese-400-normal-DFZk_KN_.woff",
+        "bytes": 7088,
+        "sha256": "f4b34f20778063e19036c016e01db2098c0e4a8efb06056d0a1e6e7fd41e7a3c",
+        "contentType": "font/woff"
+      },
+      {
+        "path": "assets/work-sans-vietnamese-700-normal-BYAoORCv.woff",
+        "bytes": 7544,
+        "sha256": "f318057308e7d5c25572232713674f8b773116bf1bf4662432909df254947439",
+        "contentType": "font/woff"
+      },
+      {
+        "path": "assets/work-sans-vietnamese-700-normal-CqjC4WOy.woff2",
+        "bytes": 5392,
+        "sha256": "4e9c8f3d4c7f0a450e6b6a44267703df393b072cb11f02f3dd141e95c18effda",
+        "contentType": "font/woff2"
+      },
+      {
+        "path": "build-provenance.json",
+        "bytes": 508,
+        "sha256": "4e91040609723c3aac17076a5391d9a40b478b023c3460cad1479109509785f9",
+        "contentType": "application/json"
+      },
+      {
+        "path": "bundle-boundary.json",
+        "bytes": 24796,
+        "sha256": "324e7dffba415ce42d66a63f12e5496ae9fb146c1b69fea46d2551f9c9aa0a0a",
+        "contentType": "application/json"
+      },
+      {
+        "path": "favicon.ico",
+        "bytes": 148,
+        "sha256": "e2392a49b4c011153e7d79eae34a145adbb521c006976e95818594fffaeb4db3",
+        "contentType": "image/x-icon"
+      },
+      {
+        "path": "favicon.svg",
+        "bytes": 148,
+        "sha256": "e2392a49b4c011153e7d79eae34a145adbb521c006976e95818594fffaeb4db3",
+        "contentType": "image/svg+xml"
+      },
+      {
+        "path": "index.html",
+        "bytes": 2132,
+        "sha256": "84800ff2ab6f4d0fc479d24bacdb327087935da61661d7f0c1aa093b77da7db4",
+        "contentType": "text/html; charset=utf-8"
+      },
+      {
+        "path": "recovery/FORMAT.md",
+        "bytes": 9372,
+        "sha256": "420b47f94a27e84c0daacd052e1bfc599faa34b938aff38604abbe050a44bedc",
+        "contentType": "text/markdown; charset=utf-8"
+      },
+      {
+        "path": "recovery/LICENSES.txt",
+        "bytes": 2413,
+        "sha256": "f97a6c3404d8a2c46fad2e9ec82734f2fabef0aea9decf6dfc0ad42ed97bcfff",
+        "contentType": "text/plain; charset=utf-8"
+      },
+      {
+        "path": "recovery/README.md",
+        "bytes": 9879,
+        "sha256": "d212d9bd990eac3fafdaf84192cd2c9b1fda4e2bf1313020e107f49484ca0a32",
+        "contentType": "text/markdown; charset=utf-8"
+      },
+      {
+        "path": "recovery/english.txt",
+        "bytes": 13116,
+        "sha256": "2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3b24dbda",
+        "contentType": "text/plain; charset=utf-8"
+      },
+      {
+        "path": "recovery/envelope-v1.schema.json",
+        "bytes": 960,
+        "sha256": "d778054b4d58c50bfe3404342911f4ac94b1952b3bb2615d114b59a737610989",
+        "contentType": "application/json"
+      },
+      {
+        "path": "recovery/public-vectors.json",
+        "bytes": 18534,
+        "sha256": "ac75d9a6cb3ed9b5fded300ce43db7457dcbe844d1198f302554e0008403a75e",
+        "contentType": "application/json"
+      },
+      {
+        "path": "recovery/recover.mjs",
+        "bytes": 25285,
+        "sha256": "f841b4e0ec4c86b65476b869aa0f8a5f703fe44f8703ce1cfb2822e695980996",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "recovery/recovery.html",
+        "bytes": 29644,
+        "sha256": "cec4fdd7ea9733583d86788689e4cc0bbe63c40b4116b1aaf75242e56be54385",
+        "contentType": "text/html; charset=utf-8"
+      },
+      {
+        "path": "release-manifest.json",
+        "bytes": 4475,
+        "sha256": "61f112ed108aaed232a42ed9cc9361748a4f13d7783b7f292aec429b57e9d41d",
+        "contentType": "application/json"
+      },
+      {
+        "path": "release-profile.json",
+        "bytes": 457,
+        "sha256": "cebe97a2e84be85733f4cdea9043dcc55c24286e158c3e7c398f8afa3072cac6",
+        "contentType": "application/json"
+      }
+    ],
+    "manifestBytes": 3737,
+    "mandatoryBundler": false,
+    "mandatorySejireService": false,
+    "signingLocation": "owner-local-persistent-disk",
+    "arnsTargetChange": false
+  },
+  "nativeQuote": {
+    "schema": "sejire/native-publication-quote/v1",
+    "sourceCommit": "040fb8b9b0151fc684482f61163d46e092399395",
+    "releaseManifestSha256": "61f112ed108aaed232a42ed9cc9361748a4f13d7783b7f292aec429b57e9d41d",
+    "quotedAt": "2026-12-18T14:39:15.700Z",
+    "node": "https://arweave.net",
+    "items": [
+      {
+        "path": "404.html",
+        "bytes": 2132,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/NotoSans-Bold-axMicgqH.ttf",
+        "bytes": 575740,
+        "rewardWinston": "8347870081"
+      },
+      {
+        "path": "assets/NotoSans-Regular-Dpf_lrdO.ttf",
+        "bytes": 569208,
+        "rewardWinston": "8347870081"
+      },
+      {
+        "path": "assets/classicTreePdf-Bw_mD3cK.js",
+        "bytes": 4215,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/html2canvas-B0nUEnH5.js",
+        "bytes": 199565,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/index-BP87ByaI.js",
+        "bytes": 512292,
+        "rewardWinston": "5576558456"
+      },
+      {
+        "path": "assets/index-t8uKO692.css",
+        "bytes": 41927,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/index.es-C51wQ9Jz.js",
+        "bytes": 151395,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/pdf-vendor-7b0bmxb-.js",
+        "bytes": 400365,
+        "rewardWinston": "5576558456"
+      },
+      {
+        "path": "assets/purify.es-B94p-_mZ.js",
+        "bytes": 30079,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/rolldown-runtime-BgaNhQyE.js",
+        "bytes": 785,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/shezhirePdf-CNljOfuz.js",
+        "bytes": 13672,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/textLayout-Pm1CrBtu.js",
+        "bytes": 8626,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/wallet-DZ-AkEcU.js",
+        "bytes": 78937,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/work-sans-latin-400-normal-DE1_0GuN.woff",
+        "bytes": 25240,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/work-sans-latin-400-normal-jUejSri3.woff2",
+        "bytes": 19900,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/work-sans-latin-700-normal-CEeo_t6l.woff2",
+        "bytes": 20840,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/work-sans-latin-700-normal-mDs79oer.woff",
+        "bytes": 26176,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/work-sans-latin-ext-400-normal-j7TZlk-s.woff",
+        "bytes": 21116,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/work-sans-latin-ext-400-normal-zfQnhXzv.woff2",
+        "bytes": 15296,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/work-sans-latin-ext-700-normal-BP8nCPzd.woff",
+        "bytes": 22100,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/work-sans-latin-ext-700-normal-Bc0iTajH.woff2",
+        "bytes": 16168,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/work-sans-vietnamese-400-normal-BxGuknnG.woff2",
+        "bytes": 5020,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/work-sans-vietnamese-400-normal-DFZk_KN_.woff",
+        "bytes": 7088,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/work-sans-vietnamese-700-normal-BYAoORCv.woff",
+        "bytes": 7544,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "assets/work-sans-vietnamese-700-normal-CqjC4WOy.woff2",
+        "bytes": 5392,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "build-provenance.json",
+        "bytes": 508,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "bundle-boundary.json",
+        "bytes": 24796,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "favicon.ico",
+        "bytes": 148,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "favicon.svg",
+        "bytes": 148,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "index.html",
+        "bytes": 2132,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "recovery/FORMAT.md",
+        "bytes": 9372,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "recovery/LICENSES.txt",
+        "bytes": 2413,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "recovery/README.md",
+        "bytes": 9879,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "recovery/english.txt",
+        "bytes": 13116,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "recovery/envelope-v1.schema.json",
+        "bytes": 960,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "recovery/public-vectors.json",
+        "bytes": 18534,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "recovery/recover.mjs",
+        "bytes": 25285,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "recovery/recovery.html",
+        "bytes": 29644,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "release-manifest.json",
+        "bytes": 4475,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "release-profile.json",
+        "bytes": 457,
+        "rewardWinston": "2805246830"
+      },
+      {
+        "path": "@manifest",
+        "bytes": 3737,
+        "rewardWinston": "2805246830"
+      }
+    ],
+    "totalRewardWinston": "134448236614",
+    "maximumRewardWinston": "0",
+    "withinBudget": false,
+    "signedRewardCapEnforced": true,
+    "autoTopUp": false,
+    "writesPerformed": false
+  },
+  "boundaries": {
+    "realWalletUsed": false,
+    "realTransactionSigned": false,
+    "arweaveUploadPerformed": false,
+    "arnsTargetChanged": false,
+    "previousPaidArchiveRecovered": false
+  }
+}
