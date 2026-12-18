@@ -114,7 +114,9 @@ jobs:
         with:
           name: permaweb-static-release
           path: .cache/permaweb-release/
-          retention-days: 14
+          # New signatures require this exact source artifact, including after
+          # owner review. Keep it for the full public-repository retention limit.
+          retention-days: 90
       - name: Build portable SOL Mainnet, promo and server-admin release with offline recovery
         env:
           SEJIRE_FUNDED_API_ORIGIN: https://sejire-api.azovskaya.prod.page

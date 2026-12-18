@@ -153,6 +153,84 @@ try {
     const signed = await f.signed(); await assert.rejects(() => cancelDirectOperation(signed.id), /signature_pending/);
     assert.equal(f.server.signatures, 1); assert.equal(f.server.headerPosts, 0);
   });
+  await test('rejected archive acceptance preserves only a non-signable durable backup', async () => {
+    const f = await fixture(); let accepted = 0;
+    await assert.rejects(() => createDirectOperation({ envelope: f.envelope, treeId: 'tree-one' }, () => {
+      accepted++; throw new Error('vault_selection_changed');
+    }), /vault_selection_changed/);
+    const operations = await listDirectOperations(); assert.equal(operations.length, 1);
+    const operation = operations[0]; assert.equal(operation.state, 'cancelled'); assert.equal(accepted, 1);
+    assert.equal(operation.archiveText, f.archiveText); assert.equal(operation.signingIntent, null);
+    assert.equal((await readDirectOperation(operation.id))!.state, 'cancelled');
+    await assert.rejects(() => quoteDirectOperation(operation.id, ownerAddress, f.options), /signature_pending/);
+    await assert.rejects(() => signDirectOperation(operation.id, f.wallet, '1000', f.options), /signature_pending/);
+    assert.equal(f.calls.length, 0); assert.equal(f.server.signatures, 0);
+  });
+  await test('acceptance runs after backup commit and cannot be silently skipped for an existing preparation', async () => {
+    const f = await fixture(), originalPut = IDBObjectStore.prototype.put;
+    let durable = false, accepted = 0;
+    IDBObjectStore.prototype.put = function (value: unknown, key?: IDBValidKey) {
+      if (value && typeof value === 'object' && 'state' in value) {
+        if (value.state === 'cancelled') this.transaction.addEventListener('complete', () => { durable = true; }, { once: true });
+        if (value.state === 'prepared') assert.equal(accepted, 1, 'acceptance precedes signable storage');
+      }
+      return originalPut.call(this, value, key);
+    };
+    let operation: DirectOperation;
+    try {
+      operation = await createDirectOperation({ envelope: f.envelope, treeId: 'tree-one' }, () => {
+        assert.equal(durable, true, 'ciphertext survives a crash during acceptance'); accepted++;
+      });
+    } finally { IDBObjectStore.prototype.put = originalPut; }
+    assert.equal(operation.state, 'prepared'); assert.equal(accepted, 1);
+    assert.equal((await readDirectOperation(operation.id))!.state, 'prepared');
+    await assert.rejects(() => createDirectOperation({ envelope: f.envelope }, () => { accepted++; }), /pending_direct_operation/);
+    assert.equal(accepted, 1); assert.equal((await f.create()).id, operation.id, 'ordinary creation still deduplicates');
+    await cancelDirectOperation(operation.id);
+    const reopened = await createDirectOperation({ envelope: f.envelope }, () => { accepted++; });
+    assert.equal(reopened.id, operation.id); assert.equal(reopened.state, 'prepared'); assert.equal(accepted, 2);
+    assert.equal(f.calls.length, 0);
+  });
+  await test('a queued quote cannot escape a failed acceptance of a retained backup', async () => {
+    const f = await fixture(), operation = await f.create(); await cancelDirectOperation(operation.id);
+    let queued: Promise<void> | undefined;
+    await assert.rejects(() => createDirectOperation({ envelope: f.envelope }, () => {
+      queued = assert.rejects(() => quoteDirectOperation(operation.id, ownerAddress, f.options), /signature_pending/);
+      throw new Error('vault_selection_changed');
+    }), /vault_selection_changed/);
+    assert(queued); await queued;
+    assert.equal((await readDirectOperation(operation.id))!.state, 'cancelled');
+    assert.equal(f.calls.length, 0); assert.equal(f.server.signatures, 0);
+  });
+  await test('async acceptance is rejected without activating or awaiting its result', async () => {
+    const f = await fixture(); let release = () => {};
+    const delayed = new Promise<void>(resolve => { release = resolve; });
+    await assert.rejects(() => createDirectOperation({ envelope: f.envelope }, async () => {
+      await delayed; throw new Error('late acceptance failure');
+    }), /invalid_operation/);
+    const operation = (await listDirectOperations())[0]; assert.equal(operation.state, 'cancelled');
+    release(); await new Promise(resolve => setTimeout(resolve, 0));
+    assert.equal((await readDirectOperation(operation.id))!.state, 'cancelled');
+    await assert.rejects(() => quoteDirectOperation(operation.id, ownerAddress, f.options), /signature_pending/);
+    assert.equal(f.calls.length, 0); assert.equal(f.server.signatures, 0);
+  });
+  await test('activation storage failure retains accepted ciphertext without making it signable', async () => {
+    const f = await fixture(), originalPut = IDBObjectStore.prototype.put; let accepted = 0;
+    IDBObjectStore.prototype.put = function (value: unknown, key?: IDBValidKey) {
+      if (value && typeof value === 'object' && 'state' in value && value.state === 'prepared') {
+        throw new Error('synthetic activation storage failure');
+      }
+      return originalPut.call(this, value, key);
+    };
+    try {
+      await assert.rejects(() => createDirectOperation({ envelope: f.envelope }, () => { accepted++; }), /synthetic activation storage failure/);
+    } finally { IDBObjectStore.prototype.put = originalPut; }
+    const operation = (await listDirectOperations())[0]; assert.equal(operation.state, 'cancelled'); assert.equal(accepted, 1);
+    assert.equal(operation.archiveText, f.archiveText);
+    await assert.rejects(() => quoteDirectOperation(operation.id, ownerAddress, f.options), /signature_pending/);
+    await assert.rejects(() => signDirectOperation(operation.id, f.wallet, '1000', f.options), /signature_pending/);
+    assert.equal(f.calls.length, 0); assert.equal(f.server.signatures, 0);
+  });
   await test('price movement, wrong owner, insufficient funds and wrong network stop before signing', async () => {
     const f = await fixture(); let operation = await f.create(); operation = await quoteDirectOperation(operation.id, ownerAddress, f.options);
     await assert.rejects(() => signDirectOperation(operation.id, f.wallet, '999', f.options), /quote_changed/);

@@ -86,7 +86,9 @@
   },
   "overrides": {
     "elliptic": "6.6.1",
-    "ws@^7.0.0": "7.5.11",
+    "ws@^7.0.0": "7.5.14",
+    "ws@^8.0.0": "8.23.0",
+    "dompurify": "3.5.0",
     "secp256k1@5.0.0": "5.0.1",
     "bigint-buffer": "npm:@vekexasia/bigint-buffer2@1.1.1"
   }

@@ -16,14 +16,17 @@ import { coerceTreeStore } from '../lib/treeJson';
 import { loadDraftTree } from '../lib/draftStorage';
 import { activePersons } from '../lib/treeEngine';
 import { assertDraftWriteToken, currentDraftWriteToken } from '../lib/draftOwnership';
-import { acceptVaultVersion } from '../lib/vaultSession/selection';
+import { acceptVaultVersion, captureVaultPreparation, type VaultPreparationSnapshot, type VaultVersionSelection } from '../lib/vaultSession/selection';
 import { archiveLocalVaultVersion, getLocalVaultVersion } from '../lib/vaultSession/localArchive';
 import { useI18n } from '../lib/i18n/I18nProvider';
 import { independentMessages } from '../lib/independentMessages';
 import { readDirectNodePreference, saveDirectNodePreference } from '../lib/directArweave/nodePreference';
 
-type Props = { onRestored: (store?: TreeStore) => void; onBack: () => void };
-export function RestoreSeed({ onRestored, onBack }: Props) {
+type Props = { onBack: () => void } & (
+  | { onRestored: (store?: TreeStore) => void; onVaultSelected?: never; initialWords?: never }
+  | { onVaultSelected: (selection: VaultVersionSelection, before: VaultPreparationSnapshot) => void; initialWords: string; onRestored?: never }
+);
+export function RestoreSeed({ onRestored, onVaultSelected, initialWords, onBack }: Props) {
   const { locale, t } = useI18n(), copy = independentMessages[locale];
   const [draftToken] = useState(currentDraftWriteToken);
   const nodeError = locale === 'ru' ? 'Адрес узла недействителен. Укажите HTTPS-адрес или очистите поле узла и повторите действие.' : locale === 'kk' ? 'Түйін мекенжайы жарамсыз. HTTPS мекенжайын көрсетіңіз немесе өрісті тазалап, әрекетті қайталаңыз.' : 'The node address is invalid. Enter an HTTPS origin or clear the node field and retry the action.';
@@ -31,7 +34,7 @@ export function RestoreSeed({ onRestored, onBack }: Props) {
     try { return { value: readDirectNodePreference() ?? '', error: '' }; }
     catch (error) { return { value: '', error: error instanceof Error ? error.message : 'storage_unavailable' }; }
   });
-  const [words, setWords] = useState('');
+  const [words, setWords] = useState(initialWords ?? '');
   const [txId, setTxId] = useState('');
   const [gateway, setGateway] = useState(initialNode.value);
   const [file, setFile] = useState<{ name: string; backup: Exclude<IndependentBackup, { kind: 'words' }> } | null>(null);
@@ -59,11 +62,14 @@ export function RestoreSeed({ onRestored, onBack }: Props) {
   async function finish(vault: VaultV1, envelope: EnvelopeV1 | null, head: string | null, parent: string | null, phrase: string) {
     ensureActive();
     const keys = deriveKeysFromMnemonic(phrase);
+    // A local choice is the exact cache read before decryption, not a later
+    // cache written by another tab while its encrypted bytes were opening.
+    const before = captureVaultPreparation(keys.vaultId);
     if (!envelope) {
       // The button opens the current local copy. Read and decrypt the same
       // envelope together, rather than pairing a stale React vault with a
       // cache that another tab could have replaced since discovery.
-      const cached = localStorage.getItem('sejire.envelope.' + keys.vaultId);
+      const cached = before.cache;
       if (!cached) throw Error('storage_unavailable');
       envelope = parseEnvelope(JSON.parse(cached));
       vault = await openEnvelope(keys, envelope);
@@ -73,10 +79,21 @@ export function RestoreSeed({ onRestored, onBack }: Props) {
     ensureActive();
     if (!vault || vault.schema !== 'sejire/vault/v1' || vault.vault_id !== keys.vaultId ||
       !vault.trees || typeof vault.trees !== 'object' || Array.isArray(vault.trees) ||
-      Object.entries(vault.trees).some(([id, tree]) => id === '__proto__' || id === 'constructor' || !coerceTreeStore(tree)) ||
+      Object.entries(vault.trees).some(([id, tree]) => id === '__proto__' || id === 'constructor' || id === 'prototype' || !coerceTreeStore(tree)) ||
       (vault.active_tree_id !== null && !Object.hasOwn(vault.trees, vault.active_tree_id))) throw Error('invalid_backup');
     const tree = coerceTreeStore(vault.active_tree_id ? vault.trees[vault.active_tree_id] : Object.values(vault.trees)[0]);
     if (!tree) throw Error('invalid_backup');
+    if (onVaultSelected) {
+      const current = captureVaultPreparation(keys.vaultId);
+      if (current.cache !== before.cache || current.session !== before.session) throw Error('vault_selection_changed');
+      // Selecting the base of a new save must not replace the editor's draft.
+      // Keep this verified complete snapshot in the caller's memory; preparation
+      // will merge its current tree and persist the resulting ciphertext later.
+      onVaultSelected({ vault, envelope, mnemonic: phrase, session: {
+        vaultId: keys.vaultId, headTxId: head, source: head ? 'network' : file ? 'file' : 'local',
+      } }, before);
+      return;
+    }
     const existing = loadDraftTree();
     if (existing && activePersons(existing.draft).length && !window.confirm(t.restore.replaceDraft)) return;
     ensureActive();
@@ -122,7 +139,7 @@ export function RestoreSeed({ onRestored, onBack }: Props) {
     catch (e) {
       if (!alive.current || controller.signal.aborted) return;
       const code = e instanceof Error ? e.message : '';
-      setError(code === 'invalid_node' ? nodeError : /storage/.test(code) ? copy.localQuota : /network|unavailable|confirmation|receipt/.test(code) ? copy.noArchive : copy.badFile);
+      setError(code === 'vault_selection_changed' ? copy.selectionChanged : code === 'invalid_node' ? nodeError : /storage/.test(code) ? copy.localQuota : /network|unavailable|confirmation|receipt/.test(code) ? copy.noArchive : copy.badFile);
     } finally {
       if (operationAbort.current === controller) operationAbort.current = null;
       running.current = false;
@@ -196,8 +213,9 @@ export function RestoreSeed({ onRestored, onBack }: Props) {
       else setError(copy.noArchive);
     });
   }
-  return <main className="landing"><section className="independent-restore">
-    <h1>{copy.lookupTitle}</h1><p>{copy.lookupLead}</p>
+  const Container = onVaultSelected ? 'div' : 'main';
+  return <Container className={onVaultSelected ? 'independent-base-selection' : 'landing'}><section className="independent-restore">
+    {onVaultSelected ? <><h3>{copy.selectArchiveTitle}</h3><p>{copy.selectArchiveHint}</p></> : <><h1>{copy.lookupTitle}</h1><p>{copy.lookupLead}</p></>}
     <form onSubmit={submit}>
       <label>{copy.words}<textarea rows={3} value={words} disabled={busy} onChange={e => { setWords(e.target.value); setVersions([]); setLocal(null); }} autoComplete="off" autoCorrect="off" spellCheck={false} required /></label>
       <label>{copy.chooseFile}<input type="file" accept="application/json,.json" disabled={busy} onChange={e => void choose(e.target.files?.[0])} /></label>
@@ -216,5 +234,5 @@ export function RestoreSeed({ onRestored, onBack }: Props) {
       {local && <button className="btn ghost" type="button" disabled={busy} onClick={() => void run(() => finish(local, null, null, null, normalizeMnemonic(words)))}>{t.restore.localCopy}</button>}
     </section>}
     <p><a href="./recovery/recovery.html" download="sejire-recovery.html">{copy.offlineTool}</a></p>
-  </section></main>;
+  </section></Container>;
 }

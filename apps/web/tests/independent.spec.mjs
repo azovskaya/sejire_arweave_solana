@@ -22,7 +22,7 @@ test.beforeAll(async () => {
 const json = (route, value, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(value) });
 const text = (route, body, status = 200) => route.fulfill({ status, contentType: 'text/plain', body });
 
-async function install(context, page, { draft = false, wallet = false, unavailable = false, seedOnce = false } = {}) {
+async function install(context, page, { draft = false, wallet = false, unavailable = false, seedOnce = false, draftTree = tree } = {}) {
   const state = { signs: 0, posts: [], external: [], denied: [], header: null, raw: null, bytesVisible: !unavailable, chunks: 0, reject: false, versions: [], onlyNode: null };
   await context.addInitScript(({ tree, draft, seedOnce }) => {
     localStorage.setItem('sejire.locale', 'ru');
@@ -30,7 +30,7 @@ async function install(context, page, { draft = false, wallet = false, unavailab
       if (!seedOnce || !localStorage.getItem('sejire.draft.tree.v1')) localStorage.setItem('sejire.draft.tree.v1', JSON.stringify(tree));
       sessionStorage.setItem('sejire.lastScreen', 'work');
     }
-  }, { tree, draft, seedOnce });
+  }, { tree: draftTree, draft, seedOnce });
   if (wallet) {
     await page.exposeBinding('__syntheticDirectSignature', async (_source, raw) => {
       state.signs++;
@@ -124,7 +124,7 @@ async function restoreFile(page, archiveText = vector.archiveText) {
   await expect(page.getByRole('button', { name: 'Сохранить', exact: true })).toBeVisible();
 }
 
-async function syntheticNativeVersion(contents) {
+async function syntheticNativeVersion(contents, parentTxId = null) {
   const keys = await deriveKeysFromWords(vector.words), iv = randomBytes(12);
   const cipher = createCipheriv('aes-256-gcm', keys.encKey, iv);
   const encrypted = Buffer.concat([cipher.update(JSON.stringify(contents)), cipher.final(), cipher.getAuthTag()]);
@@ -137,6 +137,7 @@ async function syntheticNativeVersion(contents) {
     { name: 'Schema', value: 'sejire/envelope/v1' }, { name: 'Protocol-Version', value: 'sejire/v0.3' },
     { name: 'Vault-Id', value: vector.expectedVaultId }, { name: 'Archive-Bytes', value: String(data.length) },
     { name: 'Archive-SHA256', value: createHash('sha256').update(data).digest('hex') },
+    ...(parentTxId ? [{ name: 'Parent-Tx', value: parentTxId }] : []),
   ];
   for (const tag of tags) tx.addTag(tag.name, tag.value);
   await ar.transactions.sign(tx, jwk);
@@ -150,6 +151,26 @@ async function selectionState(page) {
     draft: localStorage.getItem('sejire.draft.tree.v1'),
     session: sessionStorage.getItem('sejire.vaultSession.v1'),
   }), vector.expectedVaultId);
+}
+
+async function openInlineBasePicker(page) {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
+  const before = await selectionState(page);
+  await page.getByRole('button', { name: 'У меня уже есть 12 слов', exact: true }).click();
+  await page.getByRole('dialog').getByRole('textbox').fill(vector.words);
+  await page.getByRole('dialog').getByRole('button', { name: 'Далее', exact: true }).click();
+  await page.getByRole('button', { name: 'Подготовить зашифрованную копию', exact: true }).click();
+  await expect(page.locator('.independent-base-selection')).toBeVisible();
+  return before;
+}
+
+async function selectInlineFile(page, archiveText = vector.archiveText) {
+  const picker = page.locator('.independent-base-selection');
+  await picker.getByLabel('Зашифрованный архив, комплект или квитанция', { exact: true }).setInputFiles({
+    name: 'synthetic-complete-base.json', mimeType: 'application/json', buffer: Buffer.from(archiveText),
+  });
+  await picker.getByRole('button', { name: 'Открыть архив', exact: true }).click();
 }
 
 async function openVersions(page) {
@@ -471,6 +492,160 @@ test('tree-file import preserves the previous draft when browser storage is full
   expect(errors).toEqual([]);
 });
 
+test('existing words require an explicit complete archive when a newer signed version has no bytes, without replacing the draft', async ({ page, context }) => {
+  const current = { ...tree, meta: { ...tree.meta, id: 'current-unsaved-tree', title: 'Synthetic current draft' } };
+  const state = await install(context, page, { draft: true, wallet: true, draftTree: current });
+  const older = await syntheticNativeVersion({ ...vault, trees: { [vault.active_tree_id]: tree } });
+  const newer = await syntheticNativeVersion(vault, older.header.id);
+  newer.listed.block = { timestamp: 2, height: 2 };
+  state.header = older.header; state.raw = older.raw; state.versions = [newer.listed, older.listed];
+  state.onlyNode = 'https://node.test.example';
+  await installRouteMock(context, async route => {
+    const url = new URL(route.request().url());
+    if (url.origin === state.onlyNode && url.pathname === `/tx/${newer.header.id}`) return json(route, newer.header);
+    // The new header exists, but all routes for its encrypted bytes remain 404.
+    return route.fallback();
+  });
+  let prompts = 0;
+  page.on('dialog', async dialog => { prompts++; await dialog.dismiss(); });
+  try {
+    const before = await openInlineBasePicker(page);
+    expect(await selectionState(page)).toEqual(before); expect(await journal(page)).toEqual([]);
+    expect(state.external).toEqual([]); expect(state.signs).toBe(0); expect(state.posts).toEqual([]);
+    const picker = page.locator('.independent-base-selection');
+    await picker.locator('details > summary').click();
+    await picker.locator('input[type="url"]').fill(state.onlyNode);
+    await picker.getByRole('button', { name: 'Открыть архив', exact: true }).click();
+    await expect(picker.locator('.direct-history-list li')).toHaveCount(1);
+    await expect(picker.locator('.direct-history-list')).toContainText(older.header.id);
+    expect(await selectionState(page)).toEqual(before); expect(await journal(page)).toEqual([]);
+    // Explicitly choose the complete offline A+B copy; this choice only sets
+    // the next save's base and must never install its active tree as the draft.
+    await selectInlineFile(page);
+    await expect(picker).toHaveCount(0);
+    expect(await selectionState(page)).toEqual(before); expect(await journal(page)).toEqual([]);
+    await page.getByRole('button', { name: 'Подготовить зашифрованную копию', exact: true }).click();
+    await expect(page.getByText('Подготовлено локально', { exact: true })).toBeVisible();
+    const [prepared] = await journal(page);
+    expect(prepared.state).toBe('prepared'); expect(prepared.parentTxId).toBeNull();
+    const next = JSON.parse(new TextDecoder().decode((await recoverText(prepared.archiveText, vector.words)).plaintext));
+    expect(Object.keys(next.trees).sort()).toEqual([...Object.keys(vault.trees), current.meta.id].sort());
+    for (const [id, original] of Object.entries(vault.trees)) expect(next.trees[id]).toEqual(original);
+    expect(next.trees[current.meta.id]).toEqual(JSON.parse(before.draft));
+    expect((await selectionState(page)).draft).toBe(before.draft);
+    expect(prompts).toBe(0); expect(state.signs).toBe(0); expect(state.posts).toEqual([]); expect(state.denied).toEqual([]);
+  } finally { await drainRouteMocks(context); }
+});
+
+test('inline base selection rejects invalid vault keys and binds a changed phrase without changing the current draft', async ({ page, context }) => {
+  const current = { ...tree, meta: { ...tree.meta, id: 'current-unsaved-tree', title: 'Synthetic current draft' } };
+  const state = await install(context, page, { draft: true, wallet: true, draftTree: current });
+  const invalid = await syntheticNativeVersion({ ...vault, trees: { ...vault.trees, prototype: tree } });
+  const before = await openInlineBasePicker(page);
+  await selectInlineFile(page, invalid.raw);
+  await expect(page.getByRole('alert')).toContainText('Файл повреждён');
+  expect(await selectionState(page)).toEqual(before); expect(await journal(page)).toEqual([]);
+  const other = vectors[1], otherVault = JSON.parse(other.expectedPlaintext);
+  await page.locator('.independent-base-selection').getByRole('textbox', { name: '12 слов SEJIRE', exact: true }).fill(other.words);
+  await selectInlineFile(page, other.archiveText);
+  await expect(page.locator('.independent-base-selection')).toHaveCount(0);
+  expect(await selectionState(page)).toEqual(before); expect(await journal(page)).toEqual([]);
+  expect(await page.evaluate(vaultId => localStorage.getItem('sejire.envelope.' + vaultId), other.expectedVaultId)).toBeNull();
+  await page.getByRole('button', { name: 'Подготовить зашифрованную копию', exact: true }).click();
+  await expect(page.getByText('Подготовлено локально', { exact: true })).toBeVisible();
+  const [prepared] = await journal(page);
+  expect(prepared.vaultId).toBe(other.expectedVaultId);
+  const next = JSON.parse(new TextDecoder().decode((await recoverText(prepared.archiveText, other.words)).plaintext));
+  expect(next.vault_id).toBe(other.expectedVaultId);
+  for (const [id, original] of Object.entries(otherVault.trees)) expect(next.trees[id]).toEqual(original);
+  expect(next.trees[current.meta.id]).toEqual(JSON.parse(before.draft));
+  expect((await selectionState(page)).draft).toBe(before.draft);
+  expect(state.external).toEqual([]); expect(state.signs).toBe(0); expect(state.posts).toEqual([]);
+});
+
+test('a selection change during encryption leaves a non-signable attempt and supports choosing the full archive again', async ({ page, context }) => {
+  const current = { ...tree, meta: { ...tree.meta, id: 'current-unsaved-tree', title: 'Synthetic current draft' } };
+  const concurrent = { ...tree, meta: { ...tree.meta, id: 'concurrent-complete-tree', title: 'Synthetic concurrent tree' } };
+  const fullVault = { ...vault, trees: { ...vault.trees, [concurrent.meta.id]: concurrent } };
+  const newer = await syntheticNativeVersion(fullVault);
+  const state = await install(context, page, { draft: true, wallet: true, draftTree: current });
+  const before = await openInlineBasePicker(page);
+  await selectInlineFile(page);
+  await expect(page.locator('.independent-base-selection')).toHaveCount(0);
+  await page.evaluate(({ vaultId, archiveText }) => {
+    const subtle = crypto.subtle, encrypt = subtle.encrypt.bind(subtle);
+    subtle.encrypt = (...args) => {
+      subtle.encrypt = encrypt;
+      localStorage.setItem('sejire.envelope.' + vaultId, archiveText);
+      return encrypt(...args);
+    };
+  }, { vaultId: vector.expectedVaultId, archiveText: newer.raw });
+  await page.getByRole('button', { name: 'Подготовить зашифрованную копию', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('Не удалось подтвердить выбранную локальную версию');
+  const failed = await journal(page);
+  expect(failed).toHaveLength(1); expect(failed[0].state).toBe('cancelled');
+  expect(failed[0].signedTx).toBeNull(); expect(failed[0].signingIntent).toBeNull();
+  expect(await selectionState(page)).toEqual({ ...before, cache: newer.raw });
+  await expect(page.getByRole('button', { name: /Подключить кошелёк|Подписать и отправить/ })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Выбрать архив заново', exact: true }).click();
+  await selectInlineFile(page, newer.raw);
+  await expect(page.locator('.independent-base-selection')).toHaveCount(0);
+  expect(await selectionState(page)).toEqual({ ...before, cache: newer.raw });
+  await page.getByRole('button', { name: 'Подготовить зашифрованную копию', exact: true }).click();
+  await expect(page.getByText('Подготовлено локально', { exact: true })).toBeVisible();
+  const operations = await journal(page), prepared = operations.find(operation => operation.state === 'prepared');
+  expect(operations).toHaveLength(2); expect(operations.find(operation => operation.id === failed[0].id).state).toBe('cancelled');
+  const next = JSON.parse(new TextDecoder().decode((await recoverText(prepared.archiveText, vector.words)).plaintext));
+  for (const [id, original] of Object.entries(fullVault.trees)) expect(next.trees[id]).toEqual(original);
+  expect(next.trees[current.meta.id]).toEqual(JSON.parse(before.draft));
+  expect((await selectionState(page)).draft).toBe(before.draft);
+  expect(state.external).toEqual([]); expect(state.signs).toBe(0); expect(state.posts).toEqual([]);
+});
+
+test('inline local selection cannot bind an older decrypt result to a concurrently replaced complete cache', async ({ page, context }) => {
+  const current = { ...tree, meta: { ...tree.meta, id: 'current-unsaved-tree', title: 'Synthetic current draft' } };
+  const concurrent = { ...tree, meta: { ...tree.meta, id: 'concurrent-complete-tree', title: 'Synthetic concurrent tree' } };
+  const fullVault = { ...vault, trees: { ...vault.trees, [concurrent.meta.id]: concurrent } };
+  const newer = await syntheticNativeVersion(fullVault);
+  const state = await install(context, page, { draft: true, wallet: true, draftTree: current });
+  state.onlyNode = 'https://node.test.example';
+  const before = await openInlineBasePicker(page);
+  await page.evaluate(({ vaultId, archiveText }) => {
+    localStorage.setItem('sejire.envelope.' + vaultId, archiveText);
+  }, { vaultId: vector.expectedVaultId, archiveText: vector.archiveText });
+  const picker = page.locator('.independent-base-selection');
+  await picker.locator('details > summary').click();
+  await picker.locator('input[type="url"]').fill(state.onlyNode);
+  await picker.getByRole('button', { name: 'Открыть архив', exact: true }).click();
+  const openLocal = picker.getByRole('button', { name: 'Текущая локальная копия', exact: true });
+  await expect(openLocal).toBeVisible();
+  await page.evaluate(({ vaultId, archiveText }) => {
+    const subtle = crypto.subtle, decrypt = subtle.decrypt.bind(subtle);
+    subtle.decrypt = (...args) => {
+      subtle.decrypt = decrypt;
+      localStorage.setItem('sejire.envelope.' + vaultId, archiveText);
+      return decrypt(...args);
+    };
+  }, { vaultId: vector.expectedVaultId, archiveText: newer.raw });
+  await openLocal.click();
+  await expect(picker.getByRole('alert')).toContainText('Не удалось подтвердить выбранную локальную версию');
+  expect(await selectionState(page)).toEqual({ ...before, cache: newer.raw });
+  expect(await journal(page)).toEqual([]);
+  // Choosing the local copy again reads and binds the current A2 bytes; the
+  // stale A1 object still held by the discovery screen is never used as base.
+  await openLocal.click();
+  await expect(picker).toHaveCount(0);
+  expect(await selectionState(page)).toEqual({ ...before, cache: newer.raw });
+  await page.getByRole('button', { name: 'Подготовить зашифрованную копию', exact: true }).click();
+  await expect(page.getByText('Подготовлено локально', { exact: true })).toBeVisible();
+  const [prepared] = await journal(page);
+  const next = JSON.parse(new TextDecoder().decode((await recoverText(prepared.archiveText, vector.words)).plaintext));
+  for (const [id, original] of Object.entries(fullVault.trees)) expect(next.trees[id]).toEqual(original);
+  expect(next.trees[current.meta.id]).toEqual(JSON.parse(before.draft));
+  expect((await selectionState(page)).draft).toBe(before.draft);
+  expect(state.signs).toBe(0); expect(state.posts).toEqual([]); expect(state.denied).toEqual([]);
+});
+
 test('declining an older network version preserves the selected full vault and the next local export', async ({ page, context }) => {
   const state = await install(context, page);
   const earlier = await syntheticNativeVersion({ ...vault, trees: { [vault.active_tree_id]: tree } });
@@ -574,7 +749,7 @@ test('a failed preparation session write retains the encrypted attempt and never
   await expect(page.getByText('Подготовлено локально', { exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Подключить кошелёк|Подписать и отправить/ })).toHaveCount(0);
   const operations = await journal(page); expect(operations).toHaveLength(1);
-  expect(operations[0].state).toBe('prepared'); expect(operations[0].signedTx).toBeNull();
+  expect(operations[0].state).toBe('cancelled'); expect(operations[0].signedTx).toBeNull();
   expect(JSON.stringify(operations)).not.toContain(phrase);
   const recovered = JSON.parse(new TextDecoder().decode((await recoverText(operations[0].archiveText, phrase)).plaintext));
   expect(recovered.trees[tree.meta.id].commits).toEqual(tree.commits);

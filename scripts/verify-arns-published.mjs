@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { ACCEPTED_DIR, EVIDENCE_DIR, boundedBytes, digest, requireValue, verifyRelease } from './permaweb-release.mjs';
 
 const TX = /^[A-Za-z0-9_-]{43}$/;
+export const DEFAULT_PUBLIC_GATEWAY = 'https://turbo-gateway.com';
 // Modules require a JavaScript MIME type even when their bytes are correct.
 // https://mimesniff.spec.whatwg.org/#javascript-mime-type
 const JAVASCRIPT_TYPES = new Set([
@@ -17,10 +18,10 @@ const BROWSER_TYPES = { '.html': new Set(['text/html']), '.css': new Set(['text/
   '.js': JAVASCRIPT_TYPES, '.mjs': JAVASCRIPT_TYPES };
 
 export function publicVerificationArguments(args) {
-  const options = { directory: ACCEPTED_DIR, manifestId: null, target: false }, seen = new Set();
+  const options = { directory: ACCEPTED_DIR, manifestId: null, target: false, gateway: DEFAULT_PUBLIC_GATEWAY }, seen = new Set();
   for (let index = 0; index < args.length; index++) {
     const name = args[index];
-    requireValue(['--release', '--manifest', '--target'].includes(name) && !seen.has(name), 'permaweb_invalid_verify_arguments');
+    requireValue(['--release', '--manifest', '--target', '--gateway'].includes(name) && !seen.has(name), 'permaweb_invalid_verify_arguments');
     seen.add(name);
     if (name === '--target') { options.target = true; continue; }
     const value = args[++index];
@@ -29,7 +30,8 @@ export function publicVerificationArguments(args) {
     if (name === '--manifest') {
       requireValue(TX.test(value), 'permaweb_invalid_verify_arguments');
       options.manifestId = value;
-    } else options.directory = value;
+    } else if (name === '--gateway') options.gateway = publicGateway(value);
+    else options.directory = value;
   }
   return options;
 }
@@ -46,12 +48,26 @@ export function verifyPathManifest(manifest, files) {
     'permaweb_path_manifest_entrypoint');
 }
 
-export function publicBase(value) {
-  const url = new URL(value);
+export function publicGateway(value = DEFAULT_PUBLIC_GATEWAY) {
+  let url;
+  try { url = new URL(value); } catch { throw Error('permaweb_public_gateway_invalid'); }
+  // An explicit origin selects one gateway. Never interpret paths, credentials,
+  // an IP literal or another gateway as an automatic fallback.
+  requireValue(typeof value === 'string' && url.origin === value && url.protocol === 'https:' &&
+    !url.username && !url.password && !url.port &&
+    /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(url.hostname) &&
+    !url.hostname.endsWith('.localhost'), 'permaweb_public_gateway_invalid');
+  return url.origin;
+}
+
+export function publicBase(value, gateway) {
+  let url;
+  try { url = new URL(value); } catch { throw Error('permaweb_public_base_invalid'); }
+  const origins = gateway === undefined ? [DEFAULT_PUBLIC_GATEWAY, 'https://arweave.net'] : [publicGateway(gateway)];
   requireValue(url.protocol === 'https:' && !url.username && !url.password && !url.port && !url.search && !url.hash,
     'permaweb_public_base_invalid');
   requireValue(url.hostname === 'sejire.ar.io' && url.pathname === '/' ||
-    ['turbo-gateway.com', 'arweave.net'].includes(url.hostname) && /^\/[A-Za-z0-9_-]{43}\/$/.test(url.pathname),
+    origins.includes(url.origin) && /^\/[A-Za-z0-9_-]{43}\/$/.test(url.pathname),
   'permaweb_public_base_invalid');
   return url.href;
 }
@@ -60,13 +76,19 @@ async function publicFile(url, expectedBytes, fetcher, contentTypes) {
   const original = new URL(url), signal = AbortSignal.timeout(20000);
   let current = original;
   for (let redirect = 0; redirect <= 3; redirect++) {
-    const response = await fetcher(current.href, { redirect: 'manual', cache: 'no-store', signal });
+    const response = await fetcher(current.href, { method: 'GET', redirect: 'manual', credentials: 'omit', cache: 'no-store', signal });
     if ([301, 302, 303, 307, 308].includes(response.status)) {
-      const location = response.headers.get('location'); requireValue(location, 'permaweb_public_redirect');
-      const next = new URL(location, current);
+      const location = response.headers.get('location');
+      await response.body?.cancel();
+      requireValue(location, 'permaweb_public_redirect');
+      let next;
+      try { next = new URL(location, current); } catch { throw Error('permaweb_public_redirect'); }
+      // Gateway sandbox redirects keep the requested path. Reject a redirect
+      // to another manifest, endpoint or resource even on an allowed hostname.
       requireValue(next.protocol === 'https:' && !next.username && !next.password && !next.port &&
+        !next.search && !next.hash && next.pathname === original.pathname &&
         (next.hostname === original.hostname || next.hostname.endsWith('.' + original.hostname)), 'permaweb_public_redirect');
-      await response.body?.cancel(); current = next; continue;
+      current = next; continue;
     }
     requireValue(response.status === 200, 'permaweb_public_http_failed');
     const contentType = (response.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
@@ -79,8 +101,8 @@ async function publicFile(url, expectedBytes, fetcher, contentTypes) {
   throw Error('permaweb_public_redirect');
 }
 
-export async function verifyPublishedRelease(release, base, { fetcher = fetch } = {}) {
-  base = publicBase(base);
+export async function verifyPublishedRelease(release, base, { fetcher = fetch, gateway } = {}) {
+  base = publicBase(base, gateway);
   const results = []; let next = 0;
   // Bounded concurrency, one attempt. A failed delivery is retried by the verify command, never by uploading again.
   await Promise.all(Array.from({ length: Math.min(4, release.files.length) }, async () => {
@@ -103,33 +125,33 @@ export async function verifyPublishedRelease(release, base, { fetcher = fetch } 
     arnsTargetChanged: false, settlementVerified: false };
 }
 
-export async function readPublicManifest(id, fetcher = fetch) {
+export async function readPublicManifest(id, fetcher = fetch, { gateway = DEFAULT_PUBLIC_GATEWAY } = {}) {
   requireValue(TX.test(id ?? ''), 'permaweb_invalid_manifest_id');
-  const bytes = await publicFile(`https://turbo-gateway.com/raw/${id}`, 1024 * 1024, fetcher);
+  const bytes = await publicFile(`${publicGateway(gateway)}/raw/${id}`, 1024 * 1024, fetcher);
   try { return JSON.parse(bytes.toString('utf8')); } catch { throw Error('permaweb_path_manifest_invalid'); }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     // Reject malformed commands before reading any local release or evidence file.
-    const { directory, manifestId: explicitId, target } = publicVerificationArguments(process.argv.slice(2));
+    const { directory, manifestId: explicitId, target, gateway } = publicVerificationArguments(process.argv.slice(2));
     const provenance = JSON.parse(await readFile(join(directory, 'build-provenance.json'), 'utf8'));
     const release = await verifyRelease(directory, provenance.sourceCommit, { provenance: true });
     requireValue(provenance.releaseManifestSha256 === release.manifestSha256, 'permaweb_provenance_mismatch');
     let manifestId, manifest;
     if (explicitId !== null) {
-      manifestId = explicitId; manifest = await readPublicManifest(manifestId);
+      manifestId = explicitId; manifest = await readPublicManifest(manifestId, fetch, { gateway });
     } else {
       const uploaded = JSON.parse(await readFile(join(EVIDENCE_DIR, 'upload-result.json'), 'utf8'));
       requireValue(TX.test(uploaded.manifestId) && uploaded.sourceCommit === provenance.sourceCommit, 'permaweb_upload_result_mismatch');
       manifestId = uploaded.manifestId; manifest = uploaded.manifest;
     }
     verifyPathManifest(manifest, release.files);
-    const base = target ? 'https://sejire.ar.io/' : `https://turbo-gateway.com/${manifestId}/`;
-    const report = await verifyPublishedRelease(release, base);
+    const base = target ? 'https://sejire.ar.io/' : `${gateway}/${manifestId}/`;
+    const report = await verifyPublishedRelease(release, base, { gateway });
     await mkdir(EVIDENCE_DIR, { recursive: true });
-    await writeFile(join(EVIDENCE_DIR, target ? 'arns-public-result.json' : 'public-result.json'), JSON.stringify({ ...report, manifestId }, null, 2) + '\n');
-    console.log(JSON.stringify({ status: report.status, base, manifestId, sourceCommit: report.sourceCommit, files: report.files.length,
+    await writeFile(join(EVIDENCE_DIR, target ? 'arns-public-result.json' : 'public-result.json'), JSON.stringify({ ...report, manifestId, gateway }, null, 2) + '\n');
+    console.log(JSON.stringify({ status: report.status, base, manifestId, gateway, sourceCommit: report.sourceCommit, files: report.files.length,
       entrypointVerified: true, fallbackVerified: true, browserContentTypesVerified: true, settlementVerified: false }));
   } catch (error) { console.error(error instanceof Error && /^permaweb_/.test(error.message) ? error.message : 'permaweb_public_verification_failed'); process.exitCode = 1; }
 }

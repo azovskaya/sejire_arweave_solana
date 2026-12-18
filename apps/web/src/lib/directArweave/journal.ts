@@ -82,7 +82,18 @@ export async function writeDirectOperation(previous: DirectOperation | null, nex
     tx.onerror = tx.onabort = () => reject(failure ?? new DirectError('storage_unavailable'));
   }); } finally { db.close(); }
 }
-export async function createDirectOperation(input: DirectArchiveInput): Promise<DirectOperation> {
+function acceptPreparation(accept: () => void): void {
+  const result: unknown = accept();
+  if (result !== undefined) {
+    // An accidental async callback must never activate a signable operation.
+    void Promise.resolve(result).catch(() => {});
+    throw new DirectError('invalid_operation');
+  }
+}
+/** Optional acceptance runs synchronously under the preservation lock, after a
+ * non-signable backup is durable and before the preparation becomes signable.
+ */
+export async function createDirectOperation(input: DirectArchiveInput, accept?: () => void): Promise<DirectOperation> {
   const archive = await archiveInput(input);
   const id = await operationId(archive.vaultId, archive.archiveDigest);
   return withPreservationGuard(() => withDirectLock('create', async () => {
@@ -90,16 +101,23 @@ export async function createDirectOperation(input: DirectArchiveInput): Promise<
     const existing = all.find(operation => operation.id === id);
     if (existing) {
       requireDirect(existing.parentTxId === archive.parentTxId, 'storage_conflict');
-      if (existing.state !== 'cancelled') return existing;
+      if (existing.state !== 'cancelled') {
+        requireDirect(!accept, 'pending_direct_operation');
+        return existing;
+      }
       requireDirect(!all.some(operation => operation.id !== existing.id && !['complete', 'cancelled'].includes(operation.state)), 'pending_direct_operation');
+      if (accept) acceptPreparation(accept);
       return writeDirectOperation(existing, { ...existing, state: 'prepared', quote: null, ownerAddress: null, lastError: null });
     }
     requireDirect(!all.some(operation => !['complete', 'cancelled'].includes(operation.state)), 'pending_direct_operation');
     const now = Date.now();
-    return writeDirectOperation(null, { schema: 'sejire/direct-arweave-operation/v1', id, ...archive, state: 'prepared',
+    const operation = await writeDirectOperation(null, { schema: 'sejire/direct-arweave-operation/v1', id, ...archive, state: accept ? 'cancelled' : 'prepared',
       ownerAddress: null, quote: null, signingIntent: null, signedTx: null, txId: null,
       uploadProgress: { node: null, headerAccepted: false, uploadedChunks: 0, totalChunks: 0 }, verification: null,
       lastError: null, createdAt: now, updatedAt: now, revision: 0 });
+    if (!accept) return operation;
+    acceptPreparation(accept);
+    return writeDirectOperation(operation, { ...operation, state: 'prepared' });
   }));
 }
 /** Cancels only a local preparation with no wallet signing intent; never deletes the backup. */

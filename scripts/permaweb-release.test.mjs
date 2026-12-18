@@ -14,7 +14,8 @@ import { ARTIFACT_NAME, BRANCH, FUND_ORIGIN, acceptedArtifact, boundedBytes, bui
 import { BOUNDARY_FILE, FUNDED_PROFILE, INDEPENDENT_PROFILE, INDEPENDENT_PROFILE_DOCUMENT,
   PROFILE_FILE, RECOVERY_FILES, finalizeIndependentBoundary, verifyIndependentBuild } from './static-release-profile.mjs';
 import { checkFunding, loadTurboSdk, quoteUpload, turboServiceConfig, uploadAcceptedRelease, uploadPlan, winc } from './upload-permaweb.mjs';
-import { publicBase, readPublicManifest, verifyPathManifest, verifyPublishedRelease } from './verify-arns-published.mjs';
+import { DEFAULT_PUBLIC_GATEWAY, publicBase, publicGateway, publicVerificationArguments,
+  readPublicManifest, verifyPathManifest, verifyPublishedRelease } from './verify-arns-published.mjs';
 import { assessArnsLiveChecks } from './arns-live-policy.mjs';
 import { nativeMain } from './native-permaweb.mjs';
 
@@ -559,6 +560,27 @@ test('older partial-upload journals block a new attempt and preserve their conte
   }
 });
 
+test('public verification accepts an explicit HTTPS gateway origin and rejects unsafe or ambiguous CLI inputs', () => {
+  assert.equal(publicVerificationArguments([]).gateway, DEFAULT_PUBLIC_GATEWAY);
+  const gateway = 'https://arweave.net';
+  assert.deepEqual(publicVerificationArguments(['--gateway', gateway, '--manifest', id, '--release', '/private/accepted', '--target']),
+    { directory: '/private/accepted', manifestId: id, target: true, gateway });
+  assert.equal(publicGateway('https://owner-gateway.example'), 'https://owner-gateway.example');
+  // The target check still means the actual Sejire name, even with another
+  // gateway selected for reading the supplied path manifest.
+  assert.equal(publicBase('https://sejire.ar.io/', 'https://owner-gateway.example'), 'https://sejire.ar.io/');
+  for (const gateway of [
+    'http://owner-gateway.example', 'https://user:synthetic@owner-gateway.example', 'https://owner-gateway.example:8443',
+    'https://owner-gateway.example/', 'https://owner-gateway.example/raw', 'https://owner-gateway.example/../',
+    'https://owner-gateway.example?query=value', 'https://owner-gateway.example#fragment',
+    'https://localhost', 'https://node.localhost', 'https://127.0.0.1', 'https://[::1]',
+    'https://owner-gateway.example\\private', 'not-a-url',
+  ]) assert.throws(() => publicVerificationArguments(['--gateway', gateway]), /public_gateway_invalid/);
+  for (const args of [
+    ['--gateway'], ['--gateway', '--manifest', id], ['--gateway', gateway, '--gateway', gateway], ['--unknown', gateway],
+  ]) assert.throws(() => publicVerificationArguments(args), /invalid_verify_arguments/);
+});
+
 test('public verification checks every byte, root entry and real fallback, rejects wrong bodies, HTTP errors and off-origin redirects', async t => {
   const f = await fixture(t), release = await withProvenance(f), base = `https://turbo-gateway.com/${id}/`;
   const headers = url => ({ 'content-type': /\.(?:m?js)$/.test(url) ? 'text/javascript' : 'text/html' });
@@ -604,6 +626,97 @@ test('public verification rejects correct bytes that the browser cannot execute 
   }
   assert.equal((await verifyPublishedRelease(release, base, { fetcher: fetcher('assets/app.js', 'APPLICATION/JAVASCRIPT; charset=utf-8') })).status, 'PASS');
   assert.equal((await verifyPublishedRelease(release, base, { fetcher: fetcher('assets/app.css', 'text/css; charset=UTF-8') })).status, 'PASS');
+});
+
+test('an explicitly selected alternate gateway serves the manifest and every verified path without expanding the default host allowlist', async t => {
+  const f = await fixture(t), release = await withProvenance(f);
+  const gateway = 'https://owner-gateway.example', base = `${gateway}/${id}/`, calls = [];
+  const fetcher = async (url, options) => {
+    calls.push(url);
+    assert.equal(new URL(url).origin, gateway);
+    assert.equal(options.method, 'GET'); assert.equal(options.credentials, 'omit'); assert.equal(options.headers, undefined);
+    assert(url.startsWith(base));
+    const path = url.slice(base.length);
+    return new Response(await readFile(join(f.output, path === '__sejire_fallback_probe__' ? '404.html' : path || 'index.html')),
+      { headers: { 'content-type': /\.(?:m?js)$/.test(url) ? 'text/javascript' : 'text/html' } });
+  };
+  const report = await verifyPublishedRelease(release, base, { gateway, fetcher });
+  assert.equal(report.status, 'PASS'); assert.equal(report.base, base);
+  assert.equal(report.files.length, release.files.length); assert.equal(calls.length, release.files.length + 2);
+  await assert.rejects(() => verifyPublishedRelease(release, base, { fetcher: () => assert.fail('an alternate host requires explicit selection') }),
+    /public_base_invalid/);
+  await assert.rejects(() => verifyPublishedRelease(release, `https://arweave.net/${id}/`, {
+    gateway, fetcher: () => assert.fail('an explicit gateway must not silently permit another gateway'),
+  }), /public_base_invalid/);
+  await assert.rejects(() => verifyPublishedRelease(release, base, { gateway, fetcher: async (url, options) =>
+    url === base + 'assets/app.js' ? new Response('wrong bytes', { headers: { 'content-type': 'text/javascript' } }) : fetcher(url, options) }),
+  /public_digest_mismatch/);
+  await assert.rejects(() => verifyPublishedRelease(release, base, { gateway, fetcher: async (url, options) => {
+    const response = await fetcher(url, options);
+    if (url === base + 'assets/app.js') response.headers.set('content-type', 'text/plain');
+    return response;
+  } }), /public_content_type_mismatch/);
+  for (const gateway of ['https://arweave.net', 'https://owner-gateway.example']) {
+    const value = { manifest: 'arweave/paths', version: '0.2.0' };
+    assert.deepEqual(await readPublicManifest(id, async (url, options) => {
+      assert.equal(url, `${gateway}/raw/${id}`);
+      assert.equal(options.method, 'GET'); assert.equal(options.credentials, 'omit'); assert.equal(options.headers, undefined);
+      return new Response(JSON.stringify(value));
+    }, { gateway }), value);
+  }
+});
+
+test('a selected gateway failure does not fall back to a different origin', async t => {
+  const f = await fixture(t), release = await withProvenance(f);
+  const gateway = 'https://owner-gateway.example', calls = [];
+  const fetcher = async url => { calls.push(url); return new Response(null, { status: 503 }); };
+  await assert.rejects(() => readPublicManifest(id, fetcher, { gateway }), /public_http_failed/);
+  assert.deepEqual(calls, [`${gateway}/raw/${id}`]);
+  calls.length = 0;
+  await assert.rejects(() => verifyPublishedRelease(release, `${gateway}/${id}/`, { gateway, fetcher }), /public_http_failed/);
+  assert(calls.length > 0 && calls.every(url => new URL(url).origin === gateway));
+});
+
+test('a selected gateway may redirect into its sandbox while preserving the exact requested path', async t => {
+  const f = await fixture(t), release = await withProvenance(f);
+  const gateway = 'https://owner-gateway.example', base = `${gateway}/${id}/`;
+  const sandbox = `https://${'a'.repeat(52)}.owner-gateway.example`;
+  const fetcher = async (url, options) => {
+    const current = new URL(url);
+    assert.equal(options.redirect, 'manual'); assert.equal(options.credentials, 'omit');
+    if (current.origin === gateway) return new Response(null, { status: 302, headers: { location: sandbox + current.pathname } });
+    assert.equal(current.origin, sandbox);
+    const path = current.pathname.slice(`/${id}/`.length);
+    return new Response(await readFile(join(f.output, path === '__sejire_fallback_probe__' ? '404.html' : path || 'index.html')),
+      { headers: { 'content-type': /\.(?:m?js)$/.test(url) ? 'text/javascript' : 'text/html' } });
+  };
+  const report = await verifyPublishedRelease(release, base, { gateway, fetcher });
+  assert.equal(report.status, 'PASS'); assert.equal(report.entrypointVerified, true); assert.equal(report.fallbackVerified, true);
+});
+
+test('gateway redirects cannot escape the chosen origin, requested path or credential-free HTTPS boundary', async t => {
+  const f = await fixture(t), release = await withProvenance(f), gateway = 'https://owner-gateway.example';
+  for (const location of [
+    url => `https://different.example${url.pathname}`,
+    url => `https://owner-gateway.example.evil.example${url.pathname}`,
+    url => `http://sandbox.owner-gateway.example${url.pathname}`,
+    url => `https://user:synthetic@sandbox.owner-gateway.example${url.pathname}`,
+    url => `https://sandbox.owner-gateway.example:8443${url.pathname}`,
+    () => `${gateway}/other-manifest/index.html`,
+    () => `${gateway}/${id}/../private`,
+    () => `${gateway}/${id}/%2e%2e%2fprivate`,
+    url => `${gateway}${url.pathname}?query=value`,
+    url => `${gateway}${url.pathname}#fragment`,
+  ]) {
+    const fetcher = async input => {
+      const url = new URL(input);
+      assert.equal(url.origin, gateway, 'reject the redirect before contacting another host');
+      assert(url.pathname.startsWith(`/${id}/`) || url.pathname === `/raw/${id}`);
+      return new Response(null, { status: 302, headers: { location: location(url) } });
+    };
+    await assert.rejects(() => readPublicManifest(id, fetcher, { gateway }), /public_redirect/);
+    await assert.rejects(() => verifyPublishedRelease(release, `${gateway}/${id}/`, { gateway, fetcher }), /public_redirect/);
+  }
 });
 
 test('plan mode cannot read an upload key and produces only public metadata', async t => {

@@ -85,7 +85,7 @@ jobs:
           path: .cache/permaweb-accepted/
           include-hidden-files: true
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 90
       - name: Preserve public native plan and quote
         if: always()
         uses: actions/upload-artifact@v4
@@ -93,4 +93,4 @@ jobs:
           name: native-publication-review
           path: .cache/native-publication-review/
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 90
