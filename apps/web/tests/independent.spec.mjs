@@ -3,6 +3,7 @@ import { createCipheriv, createHash, generateKeyPairSync, randomBytes } from 'no
 import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import Arweave from 'arweave';
+import { coerceTreeStore } from '../src/lib/treeJson.ts';
 import { deriveKeysFromWords, recoverText } from '../../../tools/recovery/recover.mjs';
 import { installRouteMock, drainRouteMocks } from './helpers/routeDrain.mjs';
 
@@ -10,6 +11,14 @@ const ORIGIN = 'http://127.0.0.1:5193';
 const { vectors } = JSON.parse(await readFile(new URL('../../../tools/recovery/public-vectors.json', import.meta.url), 'utf8'));
 const vector = vectors[0], vault = JSON.parse(vector.expectedPlaintext);
 const tree = vault.trees[vault.active_tree_id];
+function syntheticCurrentDraft() {
+  // The historical public vector omits optional person/meta fields. Seed the
+  // current editor draft in its canonical shape before taking an exact-byte
+  // baseline; archive versions remain the original immutable vector bytes.
+  const current = coerceTreeStore({ ...tree, meta: { ...tree.meta, id: 'current-unsaved-tree', title: 'Synthetic current draft' } });
+  if (!current) throw Error('Invalid synthetic current draft');
+  return current;
+}
 const kit = { schema: 'sejire/recovery-kit/v1', format: 'sejire/envelope/v1', archiveText: vector.archiveText,
   archiveDigest: vector.archiveDigest, archiveBytes: vector.archiveBytes, receipt: null };
 const ar = Arweave.init({ host: 'arweave.net', port: 443, protocol: 'https' });
@@ -493,7 +502,7 @@ test('tree-file import preserves the previous draft when browser storage is full
 });
 
 test('existing words require an explicit complete archive when a newer signed version has no bytes, without replacing the draft', async ({ page, context }) => {
-  const current = { ...tree, meta: { ...tree.meta, id: 'current-unsaved-tree', title: 'Synthetic current draft' } };
+  const current = syntheticCurrentDraft();
   const state = await install(context, page, { draft: true, wallet: true, draftTree: current });
   const older = await syntheticNativeVersion({ ...vault, trees: { [vault.active_tree_id]: tree } });
   const newer = await syntheticNativeVersion(vault, older.header.id);
@@ -538,7 +547,7 @@ test('existing words require an explicit complete archive when a newer signed ve
 });
 
 test('inline base selection rejects invalid vault keys and binds a changed phrase without changing the current draft', async ({ page, context }) => {
-  const current = { ...tree, meta: { ...tree.meta, id: 'current-unsaved-tree', title: 'Synthetic current draft' } };
+  const current = syntheticCurrentDraft();
   const state = await install(context, page, { draft: true, wallet: true, draftTree: current });
   const invalid = await syntheticNativeVersion({ ...vault, trees: { ...vault.trees, prototype: tree } });
   const before = await openInlineBasePicker(page);
@@ -564,7 +573,7 @@ test('inline base selection rejects invalid vault keys and binds a changed phras
 });
 
 test('a selection change during encryption leaves a non-signable attempt and supports choosing the full archive again', async ({ page, context }) => {
-  const current = { ...tree, meta: { ...tree.meta, id: 'current-unsaved-tree', title: 'Synthetic current draft' } };
+  const current = syntheticCurrentDraft();
   const concurrent = { ...tree, meta: { ...tree.meta, id: 'concurrent-complete-tree', title: 'Synthetic concurrent tree' } };
   const fullVault = { ...vault, trees: { ...vault.trees, [concurrent.meta.id]: concurrent } };
   const newer = await syntheticNativeVersion(fullVault);
@@ -603,7 +612,7 @@ test('a selection change during encryption leaves a non-signable attempt and sup
 });
 
 test('inline local selection cannot bind an older decrypt result to a concurrently replaced complete cache', async ({ page, context }) => {
-  const current = { ...tree, meta: { ...tree.meta, id: 'current-unsaved-tree', title: 'Synthetic current draft' } };
+  const current = syntheticCurrentDraft();
   const concurrent = { ...tree, meta: { ...tree.meta, id: 'concurrent-complete-tree', title: 'Synthetic concurrent tree' } };
   const fullVault = { ...vault, trees: { ...vault.trees, [concurrent.meta.id]: concurrent } };
   const newer = await syntheticNativeVersion(fullVault);
