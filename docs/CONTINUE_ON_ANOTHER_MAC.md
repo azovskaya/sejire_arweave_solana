@@ -11,7 +11,9 @@ production-зависимости с high findings и истёкший исхо�
 без открытого полного архива требуют явного выбора версии/файла. Выбор внутри
 окна сохранения сохраняет текущий черновик. Автоматическое сохранение уже
 открытого архива и точное продолжение существующей операции сохраняются.
-Обновлены совместимые версии DOMPurify/ws. Исходный release artifact,
+Обновлены совместимые версии DOMPurify/ws и инструменты Vite, sharp, undici.
+High/critical audit теперь блокирует выпуск и для инструментов разработки,
+а не только для production dependencies. Исходный release artifact,
 accepted pack и publication review запрашивают retention 90 дней.
 Публичную проверку можно явно направить через `--gateway https://arweave.net`;
 exact-SHA/run/attempt/digest gates остаются обязательными.
@@ -22,6 +24,13 @@ exact-SHA/run/attempt/digest gates остаются обязательными.
 фиксировать отдельным evidence после заморозки исходника. Не объявлять source
 опубликованным по имени только по успешной сборке. Настоящие wallet acceptance,
 upload и смена ArNS остаются отдельными действиями владельца.
+
+Промежуточный source `5fb6ca55f7f6f020cdb13f56550707b558980b89` прошёл полный
+CI `50308292715`, attempt 1: 394 успешных Playwright исполнения, 89 PDF / 779
+страниц, 4 автономных recovery tests и оба live Arweave gates. Его артефакт
+сохранён, но не принят как окончательный выпуск: финальный review обнаружил
+critical Vite и high sharp/undici в неблокирующих tooling audits. После их
+совместимого обновления и усиления gates нужен новый полный CI нового source.
 
 ---
 

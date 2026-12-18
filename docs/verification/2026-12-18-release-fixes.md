@@ -50,10 +50,15 @@ session выполняется под существующей блокиров�
 | DOMPurify, web override | 3.4.18 | 3.5.0 |
 | ws 7.x, web и sponsor | 7.5.11 / 7.5.13 | 7.5.14 |
 | ws 8.x, web и sponsor | 8.21.0 / 8.22.0 | 8.23.0 |
+| Vite, web development/build | 8.1.6 | 8.1.7 |
+| sharp, существующий scoped override miniflare | 0.35.4 | 0.35.5 |
+| undici, существующий scoped override miniflare | 7.29.1 | 7.30.1 |
 
 Исправления соответствуют опубликованным advisories
 [DOMPurify](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j) и
-[ws](https://github.com/advisories/GHSA-37g9-w4hg-h9qr).
+[ws](https://github.com/advisories/GHSA-37g9-w4hg-h9qr),
+[Vite](https://github.com/advisories/GHSA-p4f5-76q4-ffq7) и
+[sharp](https://github.com/advisories/GHSA-wq5f-xc86-pv6w).
 Использованы точные overrides и обновлённые lockfiles без `audit fix --force`,
 смены major-версий Solana/Turbo/jsPDF/React или отключения audit gate.
 Чистый `npm ci --ignore-scripts --no-audit --no-fund` завершился успешно
@@ -73,6 +78,40 @@ Production audit (`--omit=dev --audit-level=high`) после обновлени
 findings этого web-аудита; они относятся к зависимостям других путей проекта.
 Исправленный DOMPurify присутствует в PDF chunk. Это не отменяет необходимость
 сохранять audit и проверять состав каждого нового выпуска.
+
+Полный review промежуточного успешного CI выявил дополнительные tooling
+findings: Vite critical, sharp/undici high и агрегированный high miniflare.
+Исправление сохраняет miniflare `4.20260730.0` и workerd `1.20260730.1`;
+переход на новый major miniflare не требуется для обновления уже существующих
+scoped overrides. Vite `8.1.7` требует исправленный Rolldown `~1.1.7`;
+при проверке учитывается фактически установленный native binding, а не только
+номер Vite. Эта уязвимость относится к доступному по сети development server,
+не к статическому JavaScript после сборки.
+
+Оба полных tooling audit в `checks.yml` теперь используют `--audit-level=high`
+и `set -o pipefail`, без `continue-on-error`. Поэтому high/critical завершают
+весь CI ошибкой, а полный JSON остаётся в evidence. Production gates сохранены.
+Существующий release-gate test дополнен отказом принимать пропуск этих шагов.
+
+После чистой повторной установки фактически проверены Vite `8.1.7`, Rolldown
+и Linux native binding `1.1.8`, sharp `0.35.5` с librsvg `2.63.2`, undici
+`7.30.1`. Все четыре свежих audit завершились с exit 0:
+
+| Набор зависимостей | Critical | High | Moderate | Low |
+| --- | ---: | ---: | ---: | ---: |
+| web production | 0 | 0 | 11 | 14 |
+| web, полный набор | 0 | 0 | 12 | 19 |
+| sponsor production | 0 | 0 | 2 | 13 |
+| sponsor, полный набор | 0 | 0 | 2 | 13 |
+
+Сборка независимого приложения повторно прошла TypeScript, Vite и проверку
+границ: 340 модулей, 8 recovery files. Sponsor typecheck прошёл; реальный
+локальный Miniflare/workerd исполнил 32 API runtime сценария с подменёнными
+RPC/upload. Native sharp преобразовал синтетический SVG в PNG с исправленным
+librsvg. YAML/контракт workflow и существующий permaweb-release suite
+**41/41 PASS**. В lockfiles нет добавленных или удалённых package entries;
+изменены только целевые зависимости и их платформенные/вспомогательные
+компоненты. Установка новых инструментов не подменяет следующий полный CI.
 
 ## Подготовка и проверка публикации
 
@@ -150,6 +189,24 @@ CI diff: редактор нормализует разреженную публ
 Production code и 87 существующих browser cases этой корректировкой не меняются.
 Нужен новый полный CI нового source; частичные результаты первого прогона его
 не заменяют.
+
+### Промежуточный полный CI и финальный dependency review
+
+[CI 50308292715](https://github.com/azovskaya/sejire_arweave_solana/actions/runs/50308292715),
+attempt 1, для source `5fb6ca55f7f6f020cdb13f56550707b558980b89` завершился
+успешно: **83 success**, две разрешённые legacy Solana ступени и failure-only
+diagnostics пропущены, других пропусков или failures нет. Independent suite
+дала **99/99 PASS**; всего в Playwright summary **394 успешных исполнения**,
+включая отдельный повтор wallet regression. PDF stress: **89 файлов, 779
+страниц**, findings отсутствуют. OS-isolated recovery: **4/4 PASS**. Каждый
+из двух live Arweave gates подтвердил **2/2** gateway без upload.
+
+Production audits: high/critical 0 в обеих частях. Полные audits тогда ещё
+были неблокирующими: web critical 1; sponsor high 3. Поэтому зелёный CI не
+принят как окончательное release evidence. Исходный ZIP сохранён для истории,
+но после описанных обновлений tooling и усиления gates необходим отдельный
+новый успешный exact-source CI. Его итог фиксируется отдельно, не изменяя
+принятый source commit.
 
 ## Что этот этап не доказывает
 

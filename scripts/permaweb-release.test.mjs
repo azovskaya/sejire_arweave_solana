@@ -123,7 +123,9 @@ test('only the two named live legacy Solana diagnostics may be skipped for the A
   for (const name of ['Read-only live Solana requests from public Pages browser', 'Preserve legacy public Solana read diagnostics'])
     allowed[0].steps.push({ name, status: 'completed', conclusion: 'skipped' });
   assert.equal((await checkPermawebRelease(env, apiFetch({ jobs: allowed }))).artifact.id, artifact.id);
-  for (const name of ['Native static publication, durable exact replay and signed AR cap (synthetic network)', 'Web production dependency audit (blocking high and critical)', 'Independent static app in Chromium, Firefox and WebKit (synthetic network)']) {
+  for (const name of ['Native static publication, durable exact replay and signed AR cap (synthetic network)', 'Web production dependency audit (blocking high and critical)',
+    'Web build-tool dependency audit (blocking high and critical)', 'Sponsor test-tool dependency audit (blocking high and critical)',
+    'Independent static app in Chromium, Firefox and WebKit (synthetic network)']) {
     const denied = clone(allowed); denied[0].steps.push({ name, status: 'completed', conclusion: 'skipped' });
     await assert.rejects(checkPermawebRelease(env, apiFetch({ jobs: denied })), /step_not_successful/);
   }

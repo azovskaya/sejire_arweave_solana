@@ -124,13 +124,18 @@ sudo -H env PLAYWRIGHT_BROWSERS_PATH="$HOME/.cache/ms-playwright" SEJIRE_TEST_OS
 npm run permaweb:prepare
 npm run test:permaweb-prepare
 npm audit --prefix apps/web --omit=dev --audit-level=high
+npm audit --prefix apps/web --audit-level=high
+npm audit --prefix apps/sponsor --audit-level=high
 ```
 
 Полный `.github/workflows/checks.yml` также проверяет совместимость прежнего
 funded-профиля, editor и runtime. Невозможность запустить Chromium в локальной
 среде фиксировать как ограничение этой среды; итоговые browser-результаты брать
 из фактически завершившегося CI. Не отключать assertions для получения зелёного
-статуса. Неблокирующие dependency findings отражать отдельно.
+статуса. High/critical dependency findings блокируют CI как для production,
+так и для полного набора зависимостей web/sponsor с инструментами сборки и
+тестирования. Low/moderate findings сохранять в полном audit JSON и оценивать
+с учётом фактического состава независимого bundle.
 
 Standalone HTML проверяется в Linux network namespace без внешних интерфейсов
 и маршрутов. Путь Playwright в примере должен соответствовать папке установленных
